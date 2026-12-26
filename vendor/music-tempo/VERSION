@@ -1,0 +1,8 @@
+music-tempo@1.0.3 (MIT)
+npm source: registry.npmjs.org/music-tempo/-/music-tempo-1.0.3.tgz
+Source SHA-256 2927859a8e81e8874a95dc7af3a2a06fedd306826f774b7378e26ad5fa9cbd76  dist/browser/music-tempo.min.js
+LICENSE source: npm package LICENCE
+Local adaptation: tools/vendor-audio/vendor.mjs
+SHA-256
+d16ac278b3bb88e9db0b4d1040c55717f7929745654524bd185bd92cdf1e893c  music-tempo.mjs
+12b4e069f64ae9a2660c1f5fe788e548487ec8385960bda0a0bfe177c95348cf  LICENSE

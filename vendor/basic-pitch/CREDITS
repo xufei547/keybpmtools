@@ -1,0 +1,5 @@
+Basic Pitch (code and model from Spotify)
+Copyright 2022 Spotify AB. Apache-2.0, see LICENSE.
+Modified build: polyphonic decoding only, no Tone.js MIDI writer.
+Model files copied unchanged from the same package. No separate license in model/.
+Includes TensorFlow.js and long. See ../tfjs/CREDITS and ../tfjs/LICENSE.

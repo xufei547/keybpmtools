@@ -1,0 +1,10 @@
+TensorFlow.js (Apache-2.0)
+Copyright 2017 Google LLC. All Rights Reserved.
+Copyright 2018 Google LLC. All Rights Reserved.
+Copyright 2019 Google LLC. All Rights Reserved.
+Copyright 2020 Google Inc. All Rights Reserved.
+Copyright 2020 Google LLC. All Rights Reserved.
+Copyright 2021 Google LLC. All Rights Reserved.
+Copyright 2022 Google LLC. All Rights Reserved.
+Modified build: WebGL and CPU inference subset, custom Node platform, diagnostics edited.
+Includes long 4.0.0 by Daniel Wirtz (Apache-2.0, see long.LICENSE).

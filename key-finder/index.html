@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Key Finder | Key BPM Tools</title>
+  <meta name="description" content="Estimate the key of a recording, check its Camelot code and compare a second possible key. Listen to the original track and decide which key fits.">
+  <link rel="canonical" href="https://keybpmtools.com/key-finder/">
+  <meta property="og:title" content="Key Finder | Key BPM Tools">
+  <meta property="og:description" content="Estimate the key of a recording, check its Camelot code and compare a second possible key. Listen to the original track and decide which key fits.">
+  <meta property="og:url" content="https://keybpmtools.com/key-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Key BPM Tools">
+  <meta property="og:image" content="https://keybpmtools.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Key BPM Tools showing 96 BPM and A minor (8A)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=ca32d7f020a6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Key Finder","description":"Key Finder on Key BPM Tools estimates the musical key of a song and shows its Camelot code. Choose a recording, then play along to compare the suggested key with a second possible match. The analysis is free and runs in your browser. Your file never leaves your device.","url":"https://keybpmtools.com/key-finder/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-27","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do A minor and C major sound so close?","acceptedAnswer":{"@type":"Answer","text":"A natural minor and C major use the same seven notes with different tonal centers. Play just the white keys on a piano, first from A to the next A and then from C to the next C. Listen to how each scale comes to rest."}},{"@type":"Question","name":"What do the letters in Camelot codes mean?","acceptedAnswer":{"@type":"Answer","text":"A marks a minor key and B marks a major key. Matching numbers pair relative keys, sometimes with different spellings. For example, 1A appears as A♭ minor, which sounds the same as G♯ minor on a piano."}},{"@type":"Question","name":"Is the second candidate always the relative key?","acceptedAnswer":{"@type":"Answer","text":"No, it’s the next closest match to the notes in the recording. Sometimes the two candidates share a tonic, as in A major and A minor. Sometimes their tonics are a fifth apart, as in A minor and E minor."}},{"@type":"Question","name":"Can Key Finder show every key change in a song?","acceptedAnswer":{"@type":"Answer","text":"No, the estimate covers the whole file. A song might move to a new key for a bridge or a final chorus. If you already have separate recordings of those sections, try each one and compare the results."}},{"@type":"Question","name":"Can I find the key of a drum recording?","acceptedAnswer":{"@type":"Answer","text":"A kick and snare alone rarely give a key detector enough pitch information to suggest a useful match. Try a recording with a pitched part you can follow, such as a voice, bass line or chord progression."}},{"@type":"Question","name":"What key is this song in if it ends on a major chord?","acceptedAnswer":{"@type":"Answer","text":"A major ending alone can’t tell you the key. Listen to several phrase endings too. Try singing the note you expect to hear next."}},{"@type":"Question","name":"Can I move the song into my vocal range?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can transpose the recording in Pitch Changer. Sing the highest and lowest phrases, then move the pitch a semitone at a time. Listen again at the same speed so you can compare how each key feels to sing."}},{"@type":"Question","name":"What does the BPM reading tell me?","acceptedAnswer":{"@type":"Answer","text":"It gives the estimated number of beats per minute. Open BPM Finder to compare that number with a count you tap yourself. A change of tempo alone leaves the key unchanged."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"Key Finder","item":"https://keybpmtools.com/key-finder/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to find a song’s key","step":[{"@type":"HowToStep","name":"Choose a track","text":"Pick a recording or drop it into the player. For a song with several key changes, try a clip of the verse or chorus you want to practice."},{"@type":"HowToStep","name":"Compare the keys","text":"Read the estimated key and the second candidate. Check the relative major or minor as well. Two keys can share a set of notes and still sound different."},{"@type":"HowToStep","name":"Play along","text":"Listen to the end of a phrase. Hum the note where the melody seems to settle. Try playing the starting note of each suggested key against that ending."}]}</script>
+  <script type="module" src="/assets/ui/key.js?v=cf760137ed38"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+      Key BPM Tools
+    </a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/bpm-finder/">BPM Finder</a>
+      <a href="/key-finder/" aria-current="page">Key Finder</a>
+      <a href="/pitch-changer/">Pitch Changer</a>
+      <a href="/mp3-to-midi/">MP3 to MIDI</a>
+    </nav>
+    <details class="menu">
+      <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="nav" aria-label="Tools">
+        <a href="/bpm-finder/">BPM Finder</a>
+        <a href="/key-finder/" aria-current="page">Key Finder</a>
+        <a href="/pitch-changer/">Pitch Changer</a>
+        <a href="/mp3-to-midi/">MP3 to MIDI</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="heading"><div><h1>Key Finder</h1>
+      <p>Estimate a song’s key and compare two possible matches.</p>
+
+</div>
+    <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your audio stays on your device.</div></div>
+  <div class="unit deck" data-tool="key" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120}">
+    <input hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" aria-label="Choose audio">
+    <span class="sr" aria-live="polite" id="announce"></span>
+    <section class="slot" aria-label="Key Finder">
+      <div class="phase" id="empty"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="pulse">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#pulse" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          
+          <div>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</div>
+      <div class="phase" id="busy" hidden><div class="drop screen" role="status">
+          <span class="label"></span>
+          <h2>Reading file…</h2>
+          <div class="job">
+            <div class="row"><span class="hint"></span><span class="percent"></span></div>
+            <svg class="progress" viewBox="0 0 100 8" preserveAspectRatio="none" role="progressbar" aria-label="Audio analysis" aria-valuenow="0">
+              <rect width="0" height="8" fill="currentColor"/>
+            </svg>
+          <p class="hint" id="wait"></p></div>
+          <div class="row">
+            <button class="button quiet" id="stop">Cancel</button>
+            <button class="button solid" data-pick>Change file</button>
+          </div>
+        </div>
+</div>
+      <div class="phase" id="error" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></svg>
+          <div class="status" role="alert"><h2></h2><p></p></div>
+          <button class="button solid large" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+        </div>
+</div>
+      <div class="phase" id="result" hidden><div class="source row">
+          <div class="file">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13v2m4-4v6m4-4v2"/></svg>
+            <span></span><small class="time"></small>
+          </div>
+          <button class="button" id="change">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg>Change file
+          </button>
+        </div>
+<div class="display screen">
+          <div class="row">
+            <h2 class="label">Estimated key</h2>
+            <a class="crosslink" href="/bpm-finder/" ><span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <div class="row reading">
+            <strong class="key"></strong>
+            <svg class="keyboard" viewBox="0 0 175 100" aria-hidden="true"></svg>
+          </div>
+          <div class="metadata">Camelot <b class="code"></b></div>
+        </div>
+<div class="transport">
+          <button class="icon-button solid round play" type="button" aria-pressed="false" aria-label="Play audio">
+            <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>
+            <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></svg>
+          </button>
+          <span class="time" id="elapsed">00:00</span>
+          <div class="timeline">
+            <svg viewBox="0 0 840 80" preserveAspectRatio="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path id="peaks" d=""/>
+              <clipPath id="played"><rect width="0" height="80"/></clipPath>
+              <use href="#peaks" stroke="var(--active)" clip-path="url(#played)"/>
+            </svg>
+            <input class="seek" type="range" min="0" step="0.01" max="1" value="0" aria-label="Playback position in seconds">
+          </div>
+          <span class="time">00:00</span>
+        </div>
+</div>
+      <div class="phase" id="unsupported" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="17" rx="2.5"/><path d="M2 8h20M6 5.5h.2M9 5.5h.2M12 11v3m0 3v.1"/></svg>
+          <div class="status">
+            <h2>Browser update needed</h2>
+            <p>To analyze audio on this device, update your browser or open this page in a newer one.</p>
+          </div>
+          <button class="button large" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+        </div>
+</div>
+    </section>
+    <div class="comparison">
+      <section>
+        <h2 class="label">Relative key</h2>
+        <div class="row"><span></span><span class="code"></span></div>
+      </section>
+      <section>
+        <h2 class="label">Second candidate</h2>
+        <div class="row"><span></span><span class="code"></span></div>
+        <p class="hint"></p>
+      </section>
+      <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></svg>The key is unclear. Check both by ear.</p>
+    </div>
+<dialog class="screen" id="replace" aria-label="Change file"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="again">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#again" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          
+          <div class="row"><button class="button quiet" id="close">Cancel</button>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</dialog>
+  </div>
+  <article class="guide">
+    <div class="brief"><p class="answer" data-answer>Key Finder on Key BPM Tools estimates the musical key of a song and shows its Camelot code. Choose a recording, then play along to compare the suggested key with a second possible match. The analysis is free and runs in your browser. Your file never leaves your device.</p>
+    <dl class="tool-facts" data-facts><div><dt>Price</dt> <dd>Free</dd></div>
+<div><dt>Sign-up</dt> <dd>None</dd></div>
+<div><dt>Where it runs</dt> <dd>In your browser</dd></div>
+<div><dt>Max file size</dt> <dd><span>200 MB on desktop</span> <span>80 MB on mobile</span></dd></div>
+<div><dt>Max length</dt> <dd><span>15 minutes on desktop</span> <span>10 minutes on mobile</span></dd></div>
+<div><dt>Formats</dt> <dd>MP3, WAV, M4A, FLAC, OGG <span>Support varies by browser.</span></dd></div>
+<div><dt>Export</dt> <dd>None</dd></div>
+</dl></div>
+    <h2>How to find a song’s key</h2>
+    <ol class="steps">
+      <li><h3>Choose a track</h3><p>Pick a recording or drop it into the player. For a song with several key changes, try a clip of the verse or chorus you want to practice.</p></li>
+      <li><h3>Compare the keys</h3><p>Read the estimated key and the second candidate. Check the relative major or minor as well. Two keys can share a set of notes and still sound different.</p></li>
+      <li><h3>Play along</h3><p>Listen to the end of a phrase. Hum the note where the melody seems to settle. Try playing the starting note of each suggested key against that ending.</p></li>
+    </ol>
+    <div class="answers">
+      <section>
+        <h2>Reading a song key estimate</h2>
+        <h3>The name and the number</h3>
+        <p>In A minor, A is the tonic, the note the music tends to come back to. Minor describes the mode. The short code beside Camelot is another way to label the same key. A minor is 8A and C major is 8B.</p>
+        <h3>Relatives and other candidates</h3>
+        <p>The relative major of A minor is always C major. The second candidate depends on the recording. Suppose the next suggestion is E minor. Play an E and then an A over a phrase ending. Listen for which note seems to bring the phrase to a close.</p>
+        <h3>When the key is unclear</h3>
+        <p>The tool compares the notes it hears with patterns for major and minor keys. If the two closest patterns are almost tied, you’ll see a message about the key being unclear. Use both suggestions as starting points. A short loop with only a few notes may fit several keys.</p>
+      </section>
+      <table class="reference camelot">
+        <caption>Camelot codes and relative keys</caption>
+        <thead>
+          <tr><th scope="col">Key</th> <th scope="col">Camelot</th> <th scope="col">Relative key</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A♭ minor</th> <td>1A</td> <td>B major</td></tr>
+          <tr><th scope="row">B major</th> <td>1B</td> <td>A♭ minor</td></tr>
+          <tr><th scope="row">E♭ minor</th> <td>2A</td> <td>F♯ major</td></tr>
+          <tr><th scope="row">F♯ major</th> <td>2B</td> <td>E♭ minor</td></tr>
+          <tr><th scope="row">B♭ minor</th> <td>3A</td> <td>D♭ major</td></tr>
+          <tr><th scope="row">D♭ major</th> <td>3B</td> <td>B♭ minor</td></tr>
+          <tr><th scope="row">F minor</th> <td>4A</td> <td>A♭ major</td></tr>
+          <tr><th scope="row">A♭ major</th> <td>4B</td> <td>F minor</td></tr>
+          <tr><th scope="row">C minor</th> <td>5A</td> <td>E♭ major</td></tr>
+          <tr><th scope="row">E♭ major</th> <td>5B</td> <td>C minor</td></tr>
+          <tr><th scope="row">G minor</th> <td>6A</td> <td>B♭ major</td></tr>
+          <tr><th scope="row">B♭ major</th> <td>6B</td> <td>G minor</td></tr>
+          <tr><th scope="row">D minor</th> <td>7A</td> <td>F major</td></tr>
+          <tr><th scope="row">F major</th> <td>7B</td> <td>D minor</td></tr>
+          <tr><th scope="row">A minor</th> <td>8A</td> <td>C major</td></tr>
+          <tr><th scope="row">C major</th> <td>8B</td> <td>A minor</td></tr>
+          <tr><th scope="row">E minor</th> <td>9A</td> <td>G major</td></tr>
+          <tr><th scope="row">G major</th> <td>9B</td> <td>E minor</td></tr>
+          <tr><th scope="row">B minor</th> <td>10A</td> <td>D major</td></tr>
+          <tr><th scope="row">D major</th> <td>10B</td> <td>B minor</td></tr>
+          <tr><th scope="row">F♯ minor</th> <td>11A</td> <td>A major</td></tr>
+          <tr><th scope="row">A major</th> <td>11B</td> <td>F♯ minor</td></tr>
+          <tr><th scope="row">D♭ minor</th> <td>12A</td> <td>E major</td></tr>
+          <tr><th scope="row">E major</th> <td>12B</td> <td>D♭ minor</td></tr>
+        </tbody>
+      </table>
+      <section class="faq">
+        <h2>Common questions</h2>
+        <details>
+          <summary>Why do A minor and C major sound so close?</summary>
+          <p>A natural minor and C major use the same seven notes with different tonal centers. Play just the white keys on a piano, first from A to the next A and then from C to the next C. Listen to how each scale comes to rest.</p>
+        </details>
+        <details>
+          <summary>What do the letters in Camelot codes mean?</summary>
+          <p>A marks a minor key and B marks a major key. Matching numbers pair relative keys, sometimes with different spellings. For example, 1A appears as A♭ minor, which sounds the same as G♯ minor on a piano.</p>
+        </details>
+        <details>
+          <summary>Is the second candidate always the relative key?</summary>
+          <p>No, it’s the next closest match to the notes in the recording. Sometimes the two candidates share a tonic, as in A major and A minor. Sometimes their tonics are a fifth apart, as in A minor and E minor.</p>
+        </details>
+        <details>
+          <summary>Can Key Finder show every key change in a song?</summary>
+          <p>No, the estimate covers the whole file. A song might move to a new key for a bridge or a final chorus. If you already have separate recordings of those sections, try each one and compare the results.</p>
+        </details>
+        <details>
+          <summary>Can I find the key of a drum recording?</summary>
+          <p>A kick and snare alone rarely give a key detector enough pitch information to suggest a useful match. Try a recording with a pitched part you can follow, such as a voice, bass line or chord progression.</p>
+        </details>
+        <details>
+          <summary>What key is this song in if it ends on a major chord?</summary>
+          <p>A major ending alone can’t tell you the key. Listen to several phrase endings too. Try singing the note you expect to hear next.</p>
+        </details>
+        <details>
+          <summary>Can I move the song into my vocal range?</summary>
+          <p>Yes, you can transpose the recording in Pitch Changer. Sing the highest and lowest phrases, then move the pitch a semitone at a time. Listen again at the same speed so you can compare how each key feels to sing.</p>
+        </details>
+        <details>
+          <summary>What does the BPM reading tell me?</summary>
+          <p>It gives the estimated number of beats per minute. Open BPM Finder to compare that number with a count you tap yourself. A change of tempo alone leaves the key unchanged.</p>
+        </details>
+      </section>
+    </div>
+    <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change pitch and speed independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/mp3-to-midi/"><span>MP3 to MIDI Converter <span class="purpose">Turn a clear melody into notes you can hear and edit.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
+    <p class="updated">Last updated: <time datetime="2026-12-27">December 27, 2026</time></p>
+  </article>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+    Key BPM Tools
+  </a>
+  <aside aria-label="Site information">
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
+    <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
+  </aside>
+</footer>
+
+</body>
+</html>

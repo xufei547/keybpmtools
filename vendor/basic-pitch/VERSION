@@ -1,0 +1,12 @@
+@spotify/basic-pitch@1.0.1  registry.npmjs.org/@spotify/basic-pitch/-/basic-pitch-1.0.1.tgz
+npm gitHead 16d4c6a68e2c070726ba7c26a64c13eab4a434c4
+base: TensorFlow.js 3.21.0
+Built with esbuild@0.25.12  registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz
+Bundled dependencies in ../tfjs/VERSION
+
+SHA-256  bytes  path
+c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  11357  LICENSE
+8938dd297d75547dbe341257eed593f9aea28ef2c1328c4d71299bf3ae9099b7  317  CREDITS
+1ed1aaee3409ec1dc098c8b01f430c0911f6fe9412e7af8086750f9e8f302f68  174537  model/model.json
+b142a95737a52e1e412d5f92e73d8bb80dfe8d04941acc0702f11f4524fb377c  742392  model/group1-shard1of1.bin
+85c90a66571afac89907db334af7971eed497d5a95780e3b6e1f258729e39815  464637  runtime.base.js

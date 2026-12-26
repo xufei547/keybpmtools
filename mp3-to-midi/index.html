@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MP3 to MIDI Converter | Key BPM Tools</title>
+  <meta name="description" content="Turn a clear melody into MIDI. Pick up to 5 minutes of audio, review the notes on a piano roll and listen before downloading a free .mid file.">
+  <link rel="canonical" href="https://keybpmtools.com/mp3-to-midi/">
+  <meta property="og:title" content="MP3 to MIDI Converter | Key BPM Tools">
+  <meta property="og:description" content="Turn a clear melody into MIDI. Pick up to 5 minutes of audio, review the notes on a piano roll and listen before downloading a free .mid file.">
+  <meta property="og:url" content="https://keybpmtools.com/mp3-to-midi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Key BPM Tools">
+  <meta property="og:image" content="https://keybpmtools.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Key BPM Tools showing 96 BPM and A minor (8A)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=ca32d7f020a6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MP3 to MIDI Converter","description":"The MP3 to MIDI Converter on Key BPM Tools turns a recorded melody into editable MIDI notes. Choose an audio file, select up to 5 minutes and listen to the notes before downloading your MIDI file. Conversion is free, and your recording never leaves your device.","url":"https://keybpmtools.com/mp3-to-midi/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-27","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert MP3 to MIDI with fewer stray notes?","acceptedAnswer":{"@type":"Answer","text":"Try a single instrument playing one note at a time or a voice singing a clear melody. Even a chord on one instrument can produce extra notes. A busy full mix can produce overlapping bars and stray notes."}},{"@type":"Question","name":"Can I get a separate track for each instrument?","acceptedAnswer":{"@type":"Answer","text":"No, the download puts all the detected notes on one track. If several instruments play at once, their notes can end up together. To work on a single part, choose a recording of that part on its own."}},{"@type":"Question","name":"Can I convert a whole song to MIDI?","acceptedAnswer":{"@type":"Answer","text":"You can convert up to 5 minutes at once, though a full mix can sound cluttered. The whole recording is selected by default when it fits. For a longer file, set the markers around the passage you want and check both times before you confirm the selection."}},{"@type":"Question","name":"Why does the preview sound different?","acceptedAnswer":{"@type":"Answer","text":"The preview plays the detected pitches with a simple synthesized tone. Listen for the shape and timing of the melody. Details such as the sound of the room and the character of a singer’s voice stay in the recording."}},{"@type":"Question","name":"Which tempo goes into the file?","acceptedAnswer":{"@type":"Answer","text":"The MIDI file uses the tempo estimated from the audio when one is available. If the tool can’t find a tempo, it sets the file to 120 BPM. You can check the pulse separately with Tap tempo in BPM Finder."}},{"@type":"Question","name":"Can I fix a wrong note?","acceptedAnswer":{"@type":"Answer","text":"You can correct the note in a MIDI editor after downloading the file. Compare the passage with your recording. You can move a note to a different pitch, shorten a bar that runs too long or remove an extra note between phrases."}},{"@type":"Question","name":"What does the MP3 to MIDI Converter load?","acceptedAnswer":{"@type":"Answer","text":"Your browser loads a processing script of about 465 kB and a note detection model of about 917 kB. These are the sizes of the files before transfer compression. Your audio stays on your device."}},{"@type":"Question","name":"Do I have to start with an MP3?","acceptedAnswer":{"@type":"Answer","text":"No, you can also try WAV, M4A, FLAC or OGG. Your browser needs to be able to read the audio inside the file. If it won’t open, try a copy saved in a different audio format."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"MP3 to MIDI Converter","item":"https://keybpmtools.com/mp3-to-midi/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to convert audio to MIDI","step":[{"@type":"HowToStep","name":"Pick a clear melody","text":"Start with one voice or instrument. Choose a file or drop it onto the tool. A short recording with distinct notes and pauses gives you a useful place to start."},{"@type":"HowToStep","name":"Select a passage","text":"Check the start and end times. Drag the markers or use the arrow keys to adjust them. Confirm a section of up to 5 minutes and let the tool find the notes."},{"@type":"HowToStep","name":"Listen before saving","text":"Play the detected notes and follow the piano roll. Check for gaps or extra notes. When you’re ready, download the .mid file for free and open it in a MIDI editor."}]}</script>
+  <script type="module" src="/assets/ui/midi.js?v=ed4f42d40133"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+      Key BPM Tools
+    </a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/bpm-finder/">BPM Finder</a>
+      <a href="/key-finder/">Key Finder</a>
+      <a href="/pitch-changer/">Pitch Changer</a>
+      <a href="/mp3-to-midi/" aria-current="page">MP3 to MIDI</a>
+    </nav>
+    <details class="menu">
+      <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="nav" aria-label="Tools">
+        <a href="/bpm-finder/">BPM Finder</a>
+        <a href="/key-finder/">Key Finder</a>
+        <a href="/pitch-changer/">Pitch Changer</a>
+        <a href="/mp3-to-midi/" aria-current="page">MP3 to MIDI</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="heading"><div><h1>MP3 to MIDI Converter</h1>
+      <p>Turn a clear melody into notes you can hear and edit.</p>
+
+</div>
+    <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your audio stays on your device.</div></div>
+  <div class="unit" data-tool="midi" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120}">
+    <input hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" aria-label="Choose audio">
+    <span class="sr" aria-live="polite" id="announce"></span>
+    <section class="editor transcription" aria-label="MP3 to MIDI Converter">
+      <div class="phase" id="empty"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="pulse">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#pulse" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          <p class="hint">Initial download · 465 kB script and 917 kB model. Select up to 5 minutes per clip.</p>
+          <div>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</div>
+      <div class="phase" id="busy" hidden><div class="drop screen" role="status">
+          <span class="label"></span>
+          <h2>Reading file…</h2>
+          <div class="job">
+            <div class="row"><span class="hint"></span><span class="percent"></span></div>
+            <svg class="progress" viewBox="0 0 100 8" preserveAspectRatio="none" role="progressbar" aria-label="Audio analysis" aria-valuenow="0">
+              <rect width="0" height="8" fill="currentColor"/>
+            </svg>
+          <p class="hint" id="wait"></p></div>
+          <div class="row">
+            <button class="button quiet" id="stop">Cancel</button>
+            <button class="button solid" data-pick>Change file</button>
+          </div>
+        </div>
+</div>
+      <div class="phase" id="error" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></svg>
+          <div class="status" role="alert"><h2></h2><p></p></div>
+          <button class="button solid large" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+        </div>
+</div>
+      <div class="phase" id="result" hidden><div class="source row">
+          <div class="file">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13v2m4-4v6m4-4v2"/></svg>
+            <span></span><small class="time"></small>
+          </div>
+          <button class="button" id="change">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg>Change file
+          </button>
+        </div>
+<div class="scope screen" role="group" aria-label="Audio selection">
+        <div class="overview">
+          <div class="selection"></div>
+          <svg viewBox="0 0 840 80" preserveAspectRatio="none" stroke="var(--wave)" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path id="peaks" d=""/>
+            <clipPath id="window"><rect x="0" width="0" height="80"/></clipPath>
+            <use href="#peaks" stroke="var(--signal)" clip-path="url(#window)"/>
+          </svg>
+          <input type="range" class="edge" id="start" min="0" step="0.01" max="1" value="0" aria-label="Start of selection in seconds">
+          <input type="range" class="edge" id="end" min="0" step="0.01" max="1" value="0" aria-label="End of selection in seconds">
+        </div>
+        <div class="row scale"><span>00:00</span><span class="selection-time">Clip <span id="interval">00:00 – 00:00</span></span><span>00:00</span></div>
+      </div>
+      <div class="drop screen" id="confirm">
+        <h2>Choose a passage</h2>
+        <p class="hint"><span class="keyboard-tip">Drag the markers or use the arrow keys to select up to 5 minutes.</span><span class="touch-tip">Drag the markers to select up to 5 minutes.</span></p>
+        <button class="button solid large" id="convert">Use selection</button>
+      </div>
+      <div class="roll screen">
+        <div class="row">
+          <h2></h2>
+          <button id="apply" class="button" hidden>Use selection</button>
+          <span class="time"></span>
+        </div>
+        <div class="piano">
+          <svg class="keys" viewBox="0 0 52 156" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="notes">
+            <svg viewBox="0 0 840 156" preserveAspectRatio="none" role="img"></svg>
+            <input class="seek" type="range" min="0" step="0.01" max="1" value="0" aria-label="Note preview position in seconds">
+          </div>
+        </div>
+        <div class="scale"><svg height="16" width="100%"></svg></div>
+      </div>
+      <div class="row preview">
+        <button class="button solid play" type="button" aria-pressed="false">
+          <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>
+          <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></svg>
+          <span>Play notes</span>
+        </button>
+        <span class="hint">Listen to the detected notes before you save.</span>
+        <button class="button hot large" id="midi"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></svg>Download .mid</button>
+      </div>
+</div>
+      <div class="phase" id="unsupported" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="17" rx="2.5"/><path d="M2 8h20M6 5.5h.2M9 5.5h.2M12 11v3m0 3v.1"/></svg>
+          <div class="status">
+            <h2>Browser update needed</h2>
+            <p>To analyze audio on this device, update your browser or open this page in a newer one.</p>
+          </div>
+          <button class="button large" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+        </div>
+</div>
+    </section>
+    <p class="hint advice">Try one voice or instrument. A full mix can produce extra notes.</p><dialog class="screen" id="replace" aria-label="Change file"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="again">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#again" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          <p class="hint">Initial download · 465 kB script and 917 kB model. Select up to 5 minutes per clip.</p>
+          <div class="row"><button class="button quiet" id="close">Cancel</button>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</dialog><dialog class="screen" id="save" aria-label="MIDI download">
+  <form method="dialog" class="drop">
+    <h2></h2>
+    <p class="hint"></p>
+    <div class="row"><button class="button quiet">Cancel</button><button class="button solid">Save .mid</button></div>
+  </form>
+</dialog>
+
+  </div>
+  <article class="guide">
+    <div class="brief"><p class="answer" data-answer>The MP3 to MIDI Converter on Key BPM Tools turns a recorded melody into editable MIDI notes. Choose an audio file, select up to 5 minutes and listen to the notes before downloading your MIDI file. Conversion is free, and your recording never leaves your device.</p>
+    <dl class="tool-facts" data-facts><div><dt>Price</dt> <dd>Free</dd></div>
+<div><dt>Sign-up</dt> <dd>None</dd></div>
+<div><dt>Where it runs</dt> <dd>In your browser</dd></div>
+<div><dt>Max file size</dt> <dd><span>200 MB on desktop</span> <span>80 MB on mobile</span></dd></div>
+<div><dt>Max length</dt> <dd><span>15 minutes on desktop</span> <span>10 minutes on mobile</span> <span>5 minutes per selection</span></dd></div>
+<div><dt>Formats</dt> <dd>MP3, WAV, M4A, FLAC, OGG <span>Support varies by browser.</span></dd></div>
+<div><dt>Export</dt> <dd>MIDI (.mid), one track</dd></div>
+</dl></div>
+    <h2>How to convert audio to MIDI</h2>
+    <ol class="steps">
+      <li><h3>Pick a clear melody</h3><p>Start with one voice or instrument. Choose a file or drop it onto the tool. A short recording with distinct notes and pauses gives you a useful place to start.</p></li>
+      <li><h3>Select a passage</h3><p>Check the start and end times. Drag the markers or use the arrow keys to adjust them. Confirm a section of up to 5 minutes and let the tool find the notes.</p></li>
+      <li><h3>Listen before saving</h3><p>Play the detected notes and follow the piano roll. Check for gaps or extra notes. When you’re ready, download the .mid file for free and open it in a MIDI editor.</p></li>
+    </ol>
+    <div class="example">
+      <p>Middle C is <strong>C4 = 60</strong>. Match the note name with its octave to find the MIDI number from C2 (36) to C6 (84). Each semitone adds one, so A4 is 69.</p>
+      <table class="reference midi-map">
+        <caption>MIDI note numbers by octave</caption>
+        <thead>
+          <tr><th scope="col">Octave</th> <th scope="col">C</th> <th scope="col">C♯</th> <th scope="col">D</th> <th scope="col">D♯</th> <th scope="col">E</th> <th scope="col">F</th> <th scope="col">F♯</th> <th scope="col">G</th> <th scope="col">G♯</th> <th scope="col">A</th> <th scope="col">A♯</th> <th scope="col">B</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">2</th> <td>36</td> <td>37</td> <td>38</td> <td>39</td> <td>40</td> <td>41</td> <td>42</td> <td>43</td> <td>44</td> <td>45</td> <td>46</td> <td>47</td></tr>
+          <tr><th scope="row">3</th> <td>48</td> <td>49</td> <td>50</td> <td>51</td> <td>52</td> <td>53</td> <td>54</td> <td>55</td> <td>56</td> <td>57</td> <td>58</td> <td>59</td></tr>
+          <tr><th scope="row">4</th> <td>60</td> <td>61</td> <td>62</td> <td>63</td> <td>64</td> <td>65</td> <td>66</td> <td>67</td> <td>68</td> <td>69</td> <td>70</td> <td>71</td></tr>
+          <tr><th scope="row">5</th> <td>72</td> <td>73</td> <td>74</td> <td>75</td> <td>76</td> <td>77</td> <td>78</td> <td>79</td> <td>80</td> <td>81</td> <td>82</td> <td>83</td></tr>
+          <tr><th scope="row">6</th> <td>84</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td> <td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="answers">
+      <section>
+        <h2>Reading the piano roll</h2>
+        <h3>Time runs left to right</h3>
+        <p>Each bar represents one detected note. Its left edge marks the start and its length shows how long the note lasts. A gap on an otherwise empty roll marks a pause in the preview. Notes that line up vertically sound together during the preview.</p>
+        <h3>Pitch runs bottom to top</h3>
+        <p>Follow the keys along the left side. The higher a bar sits, the higher the note sounds. C5 is one octave above C4. If you sang a rising line, look for a series of bars that steps upward as you move to the right.</p>
+        <h3>Check the count by ear</h3>
+        <p>The total counts separate note events. Sing the same pitch three times with clear breaks and you might see three bars on the same row. A sustained note that appears as several short bars is worth checking against the original recording.</p>
+      </section>
+      <section class="faq">
+        <h2>Common questions</h2>
+        <details>
+          <summary>How do I convert MP3 to MIDI with fewer stray notes?</summary>
+          <p>Try a single instrument playing one note at a time or a voice singing a clear melody. Even a chord on one instrument can produce extra notes. A busy full mix can produce overlapping bars and stray notes.</p>
+        </details>
+        <details>
+          <summary>Can I get a separate track for each instrument?</summary>
+          <p>No, the download puts all the detected notes on one track. If several instruments play at once, their notes can end up together. To work on a single part, choose a recording of that part on its own.</p>
+        </details>
+        <details>
+          <summary>Can I convert a whole song to MIDI?</summary>
+          <p>You can convert up to 5 minutes at once, though a full mix can sound cluttered. The whole recording is selected by default when it fits. For a longer file, set the markers around the passage you want and check both times before you confirm the selection.</p>
+        </details>
+        <details>
+          <summary>Why does the preview sound different?</summary>
+          <p>The preview plays the detected pitches with a simple synthesized tone. Listen for the shape and timing of the melody. Details such as the sound of the room and the character of a singer’s voice stay in the recording.</p>
+        </details>
+        <details>
+          <summary>Which tempo goes into the file?</summary>
+          <p>The MIDI file uses the tempo estimated from the audio when one is available. If the tool can’t find a tempo, it sets the file to 120 BPM. You can check the pulse separately with Tap tempo in BPM Finder.</p>
+        </details>
+        <details>
+          <summary>Can I fix a wrong note?</summary>
+          <p>You can correct the note in a MIDI editor after downloading the file. Compare the passage with your recording. You can move a note to a different pitch, shorten a bar that runs too long or remove an extra note between phrases.</p>
+        </details>
+        <details>
+          <summary>What does the MP3 to MIDI Converter load?</summary>
+          <p>Your browser loads a processing script of about 465 kB and a note detection model of about 917 kB. These are the sizes of the files before transfer compression. Your audio stays on your device.</p>
+        </details>
+        <details>
+          <summary>Do I have to start with an MP3?</summary>
+          <p>No, you can also try WAV, M4A, FLAC or OGG. Your browser needs to be able to read the audio inside the file. If it won’t open, try a copy saved in a different audio format.</p>
+        </details>
+      </section>
+    </div>
+    <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/key-finder/"><span>Key Finder <span class="purpose">Estimate a song’s key and compare two possible matches.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change pitch and speed independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
+    <p class="updated">Last updated: <time datetime="2026-12-27">December 27, 2026</time></p>
+  </article>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+    Key BPM Tools
+  </a>
+  <aside aria-label="Site information">
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
+    <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
+  </aside>
+</footer>
+
+</body>
+</html>

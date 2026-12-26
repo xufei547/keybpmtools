@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open source licenses | Key BPM Tools</title>
+  <meta name="description" content="Read the license texts, credits and changes for the open source libraries used to measure tempo, adjust audio and turn a recorded melody into MIDI.">
+  <link rel="canonical" href="https://keybpmtools.com/licenses/">
+  <meta property="og:title" content="Open source licenses | Key BPM Tools">
+  <meta property="og:description" content="Read the license texts, credits and changes for the open source libraries used to measure tempo, adjust audio and turn a recorded melody into MIDI.">
+  <meta property="og:url" content="https://keybpmtools.com/licenses/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Key BPM Tools">
+  <meta property="og:image" content="https://keybpmtools.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Key BPM Tools showing 96 BPM and A minor (8A)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=ca32d7f020a6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Open source licenses","url":"https://keybpmtools.com/licenses/","dateModified":"2026-12-27"}</script>
+  
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+      Key BPM Tools
+    </a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/bpm-finder/">BPM Finder</a>
+      <a href="/key-finder/">Key Finder</a>
+      <a href="/pitch-changer/">Pitch Changer</a>
+      <a href="/mp3-to-midi/">MP3 to MIDI</a>
+    </nav>
+    <details class="menu">
+      <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="nav" aria-label="Tools">
+        <a href="/bpm-finder/">BPM Finder</a>
+        <a href="/key-finder/">Key Finder</a>
+        <a href="/pitch-changer/">Pitch Changer</a>
+        <a href="/mp3-to-midi/">MP3 to MIDI</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <article class="guide info"><h1>Open source licenses</h1>
+<h2>music-tempo 1.0.3</h2>
+<p>Modified to wrap the UMD library in a private object and export it as a module.</p>
+<a href="/vendor/music-tempo/LICENSE">MIT license and original copyright notice (2017)</a>
+<h2>signalsmith-stretch 1.3.2</h2>
+<p>Modified to use a fixed random seed for each instance and an injectable clock and base class for the processor. The embedded WebAssembly bytes are unchanged. Copyright © 2022 Signalsmith Audio Ltd. and the author credited in the license.</p>
+<a href="/vendor/signalsmith-stretch/LICENSE">MIT license and full copyright notice</a>
+<h2>Basic Pitch 1.0.1</h2>
+<p>Copyright 2022 Spotify AB. The model comes from Spotify’s open source Basic Pitch project and is copied unchanged from the package. That package includes the model files and is distributed under the Apache-2.0 license. The modified build includes polyphonic decoding and omits the bundled MIDI writer.</p>
+<a href="/vendor/basic-pitch/LICENSE">Apache License 2.0</a>
+<a href="/vendor/basic-pitch/CREDITS">Basic Pitch credits</a>
+<h2>TensorFlow.js 3.21.0</h2>
+<p>Copyright 2017–2023 Google LLC and Google Inc. The modified build includes selected CPU and WebGL operations, custom platform code and edited diagnostics.</p>
+<a href="/vendor/tfjs/LICENSE">Apache License 2.0</a>
+<a href="/vendor/tfjs/CREDITS">Full copyright notices</a>
+<h2>long 4.0.0</h2>
+<p>Included in the processing script. The original author is credited with the library in the accompanying notices.</p>
+<a href="/vendor/tfjs/long.LICENSE">Apache License 2.0</a>
+<a href="/vendor/tfjs/CREDITS">Attribution for long</a>
+<p class="updated">Last updated: <time datetime="2026-12-27">December 27, 2026</time></p></article>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+    Key BPM Tools
+  </a>
+  <aside aria-label="Site information">
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
+    <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
+  </aside>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+@tensorflow/tfjs@3.21.0  registry.npmjs.org/@tensorflow/tfjs/-/tfjs-3.21.0.tgz
+@tensorflow/tfjs-core@3.21.0  registry.npmjs.org/@tensorflow/tfjs-core/-/tfjs-core-3.21.0.tgz
+@tensorflow/tfjs-converter@3.21.0  registry.npmjs.org/@tensorflow/tfjs-converter/-/tfjs-converter-3.21.0.tgz
+@tensorflow/tfjs-backend-cpu@3.21.0  registry.npmjs.org/@tensorflow/tfjs-backend-cpu/-/tfjs-backend-cpu-3.21.0.tgz
+@tensorflow/tfjs-backend-webgl@3.21.0  registry.npmjs.org/@tensorflow/tfjs-backend-webgl/-/tfjs-backend-webgl-3.21.0.tgz
+long@4.0.0  registry.npmjs.org/long/-/long-4.0.0.tgz
+
+SHA-256  bytes  path
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  11358  LICENSE
+3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5  11560  long.LICENSE
+e73c1e6be528517be0b09bd07fcf31f284d8b3074f27e1ecd33170b39770c4ea  521  CREDITS
+85c90a66571afac89907db334af7971eed497d5a95780e3b6e1f258729e39815  464637  ../basic-pitch/runtime.base.js
