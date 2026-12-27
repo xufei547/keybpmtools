@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Key Finder | Key BPM Tools</title>
-  <meta name="description" content="Estimate the key of a recording, check its Camelot code and compare a second possible key. Listen to the original track and decide which key fits.">
+  <title>Key Finder: Song Key and Camelot Code | Key BPM Tools</title>
+  <meta name="description" content="Find the key of a song from an audio file. See the Camelot code, relative key and a second candidate. Free, no sign-up, nothing is uploaded.">
   <link rel="canonical" href="https://keybpmtools.com/key-finder/">
-  <meta property="og:title" content="Key Finder | Key BPM Tools">
-  <meta property="og:description" content="Estimate the key of a recording, check its Camelot code and compare a second possible key. Listen to the original track and decide which key fits.">
+  <meta property="og:title" content="Key Finder: Song Key and Camelot Code | Key BPM Tools">
+  <meta property="og:description" content="Find the key of a song from an audio file. See the Camelot code, relative key and a second candidate. Free, no sign-up, nothing is uploaded.">
   <meta property="og:url" content="https://keybpmtools.com/key-finder/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Key BPM Tools">
@@ -21,8 +21,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css?v=ca32d7f020a6">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Key Finder","description":"Key Finder on Key BPM Tools estimates the musical key of a song and shows its Camelot code. Choose a recording, then play along to compare the suggested key with a second possible match. The analysis is free and runs in your browser. Your file never leaves your device.","url":"https://keybpmtools.com/key-finder/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-27","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do A minor and C major sound so close?","acceptedAnswer":{"@type":"Answer","text":"A natural minor and C major use the same seven notes with different tonal centers. Play just the white keys on a piano, first from A to the next A and then from C to the next C. Listen to how each scale comes to rest."}},{"@type":"Question","name":"What do the letters in Camelot codes mean?","acceptedAnswer":{"@type":"Answer","text":"A marks a minor key and B marks a major key. Matching numbers pair relative keys, sometimes with different spellings. For example, 1A appears as A♭ minor, which sounds the same as G♯ minor on a piano."}},{"@type":"Question","name":"Is the second candidate always the relative key?","acceptedAnswer":{"@type":"Answer","text":"No, it’s the next closest match to the notes in the recording. Sometimes the two candidates share a tonic, as in A major and A minor. Sometimes their tonics are a fifth apart, as in A minor and E minor."}},{"@type":"Question","name":"Can Key Finder show every key change in a song?","acceptedAnswer":{"@type":"Answer","text":"No, the estimate covers the whole file. A song might move to a new key for a bridge or a final chorus. If you already have separate recordings of those sections, try each one and compare the results."}},{"@type":"Question","name":"Can I find the key of a drum recording?","acceptedAnswer":{"@type":"Answer","text":"A kick and snare alone rarely give a key detector enough pitch information to suggest a useful match. Try a recording with a pitched part you can follow, such as a voice, bass line or chord progression."}},{"@type":"Question","name":"What key is this song in if it ends on a major chord?","acceptedAnswer":{"@type":"Answer","text":"A major ending alone can’t tell you the key. Listen to several phrase endings too. Try singing the note you expect to hear next."}},{"@type":"Question","name":"Can I move the song into my vocal range?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can transpose the recording in Pitch Changer. Sing the highest and lowest phrases, then move the pitch a semitone at a time. Listen again at the same speed so you can compare how each key feels to sing."}},{"@type":"Question","name":"What does the BPM reading tell me?","acceptedAnswer":{"@type":"Answer","text":"It gives the estimated number of beats per minute. Open BPM Finder to compare that number with a count you tap yourself. A change of tempo alone leaves the key unchanged."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Key Finder","description":"Key Finder on Key BPM Tools estimates the musical key of a song and shows its Camelot code. Choose a recording, then play along to compare the suggested key with a second possible match. The analysis is free and runs in your browser. Your file never leaves your device.","url":"https://keybpmtools.com/key-finder/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-28","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the key of a song?","acceptedAnswer":{"@type":"Answer","text":"Choose an audio file and Key Finder shows an estimated key, such as A minor, with its Camelot code and relative key. Play the track and hum the note where a phrase comes to rest. If that note matches the tonic, the estimate fits."}},{"@type":"Question","name":"How does Key Finder estimate the key?","acceptedAnswer":{"@type":"Answer","text":"It measures how strongly each of the 12 pitch classes sounds across the recording, then compares that pattern with profiles for the 24 major and minor keys. The closest match is the estimate, and the next closest is the second candidate."}},{"@type":"Question","name":"Is my audio file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, the file is read and analyzed in your browser and never leaves your device. You don’t need an account, and the tool is free to use."}},{"@type":"Question","name":"Why do A minor and C major sound so close?","acceptedAnswer":{"@type":"Answer","text":"A natural minor and C major use the same seven notes with different tonal centers. Play just the white keys on a piano, first from A to the next A and then from C to the next C. Listen to how each scale comes to rest."}},{"@type":"Question","name":"What do the letters in Camelot codes mean?","acceptedAnswer":{"@type":"Answer","text":"A marks a minor key and B marks a major key. Matching numbers pair relative keys, sometimes with different spellings. For example, 1A appears as A♭ minor, which sounds the same as G♯ minor on a piano."}},{"@type":"Question","name":"Can Key Finder show every key change in a song?","acceptedAnswer":{"@type":"Answer","text":"No, the estimate covers the whole file. A song might move to a new key for a bridge or a final chorus. If you already have separate recordings of those sections, try each one and compare the results."}},{"@type":"Question","name":"Can I move the song into my vocal range?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can transpose the recording in Pitch Changer. Sing the highest and lowest phrases, then move the pitch a semitone at a time. Listen again at the same speed so you can compare how each key feels to sing."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"Key Finder","item":"https://keybpmtools.com/key-finder/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to find a song’s key","step":[{"@type":"HowToStep","name":"Choose a track","text":"Pick a recording or drop it into the player. For a song with several key changes, try a clip of the verse or chorus you want to practice."},{"@type":"HowToStep","name":"Compare the keys","text":"Read the estimated key and the second candidate. Check the relative major or minor as well. Two keys can share a set of notes and still sound different."},{"@type":"HowToStep","name":"Play along","text":"Listen to the end of a phrase. Hum the note where the melody seems to settle. Try playing the starting note of each suggested key against that ending."}]}</script>
   <script type="module" src="/assets/ui/key.js?v=cf760137ed38"></script>
@@ -239,6 +239,18 @@
       <section class="faq">
         <h2>Common questions</h2>
         <details>
+          <summary>How do I find the key of a song?</summary>
+          <p>Choose an audio file and Key Finder shows an estimated key, such as A minor, with its Camelot code and relative key. Play the track and hum the note where a phrase comes to rest. If that note matches the tonic, the estimate fits.</p>
+        </details>
+        <details>
+          <summary>How does Key Finder estimate the key?</summary>
+          <p>It measures how strongly each of the 12 pitch classes sounds across the recording, then compares that pattern with profiles for the 24 major and minor keys. The closest match is the estimate, and the next closest is the second candidate.</p>
+        </details>
+        <details>
+          <summary>Is my audio file uploaded?</summary>
+          <p>No, the file is read and analyzed in your browser and never leaves your device. You don’t need an account, and the tool is free to use.</p>
+        </details>
+        <details>
           <summary>Why do A minor and C major sound so close?</summary>
           <p>A natural minor and C major use the same seven notes with different tonal centers. Play just the white keys on a piano, first from A to the next A and then from C to the next C. Listen to how each scale comes to rest.</p>
         </details>
@@ -247,33 +259,17 @@
           <p>A marks a minor key and B marks a major key. Matching numbers pair relative keys, sometimes with different spellings. For example, 1A appears as A♭ minor, which sounds the same as G♯ minor on a piano.</p>
         </details>
         <details>
-          <summary>Is the second candidate always the relative key?</summary>
-          <p>No, it’s the next closest match to the notes in the recording. Sometimes the two candidates share a tonic, as in A major and A minor. Sometimes their tonics are a fifth apart, as in A minor and E minor.</p>
-        </details>
-        <details>
           <summary>Can Key Finder show every key change in a song?</summary>
           <p>No, the estimate covers the whole file. A song might move to a new key for a bridge or a final chorus. If you already have separate recordings of those sections, try each one and compare the results.</p>
-        </details>
-        <details>
-          <summary>Can I find the key of a drum recording?</summary>
-          <p>A kick and snare alone rarely give a key detector enough pitch information to suggest a useful match. Try a recording with a pitched part you can follow, such as a voice, bass line or chord progression.</p>
-        </details>
-        <details>
-          <summary>What key is this song in if it ends on a major chord?</summary>
-          <p>A major ending alone can’t tell you the key. Listen to several phrase endings too. Try singing the note you expect to hear next.</p>
         </details>
         <details>
           <summary>Can I move the song into my vocal range?</summary>
           <p>Yes, you can transpose the recording in Pitch Changer. Sing the highest and lowest phrases, then move the pitch a semitone at a time. Listen again at the same speed so you can compare how each key feels to sing.</p>
         </details>
-        <details>
-          <summary>What does the BPM reading tell me?</summary>
-          <p>It gives the estimated number of beats per minute. Open BPM Finder to compare that number with a count you tap yourself. A change of tempo alone leaves the key unchanged.</p>
-        </details>
       </section>
     </div>
     <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change pitch and speed independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/mp3-to-midi/"><span>MP3 to MIDI Converter <span class="purpose">Turn a clear melody into notes you can hear and edit.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
-    <p class="updated">Last updated: <time datetime="2026-12-27">December 27, 2026</time></p>
+    <p class="updated">Last updated: <time datetime="2026-12-28">December 28, 2026</time></p>
   </article>
 </main>
 <footer class="wrap foot">
