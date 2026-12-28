@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self' https://in.pvuv.ai; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Song Key and BPM Finder, Pitch Changer | Key BPM Tools</title>
-  <meta name="description" content="Find a song’s key and BPM, change its pitch or turn a melody into MIDI with four free browser tools. Remove vocals or split stems with paid minutes.">
+  <title>Song Key and BPM Finder, Free Online | Key BPM Tools</title>
+  <meta name="description" content="Find the key and BPM of a song from one audio file. See the Camelot code, relative key and half or double tempo. Free, no sign-up, nothing is uploaded.">
   <link rel="canonical" href="https://keybpmtools.com/">
-  <meta property="og:title" content="Song Key and BPM Finder, Pitch Changer | Key BPM Tools">
-  <meta property="og:description" content="Find a song’s key and BPM, change its pitch or turn a melody into MIDI with four free browser tools. Remove vocals or split stems with paid minutes.">
+  <meta property="og:title" content="Song Key and BPM Finder, Free Online | Key BPM Tools">
+  <meta property="og:description" content="Find the key and BPM of a song from one audio file. See the Camelot code, relative key and half or double tempo. Free, no sign-up, nothing is uploaded.">
   <meta property="og:url" content="https://keybpmtools.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Key BPM Tools">
@@ -20,17 +20,20 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=15ccb97439a3">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Key BPM Tools","url":"https://keybpmtools.com/","dateModified":"2026-12-28"}</script>
+  <link rel="stylesheet" href="/assets/style.css?v=02f817da2354">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Song Key and BPM Finder","description":"Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.","url":"https://keybpmtools.com/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-29","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I find the key and BPM of a song at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes, one file gives you both. If the tool can’t estimate one of them, you still get the other, and the missing one shows a dash."}},{"@type":"Question","name":"Can I paste a YouTube or Spotify link?","acceptedAnswer":{"@type":"Answer","text":"No, the tool reads audio files you already have. If a song is playing somewhere else, you can still tap along in BPM Finder to get its tempo."}},{"@type":"Question","name":"Which files can I use?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, FLAC and OGG, as long as your browser can play them. The limit is 200 MB and 15 minutes on a computer, or 80 MB and 10 minutes on a phone."}},{"@type":"Question","name":"Is my song uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, your browser does the work and the file stays on your device. There’s no account to create."}},{"@type":"Question","name":"Why does another site show a different key or BPM?","acceptedAnswer":{"@type":"Answer","text":"Both are estimates, and each tool makes them in its own way. The usual differences are a tempo that’s half or double, or a relative key such as C major in place of A minor. Play the song and check which one fits."}},{"@type":"Question","name":"Why is the key or the BPM missing?","acceptedAnswer":{"@type":"Answer","text":"That’s rare. It takes a clip that’s close to silent, or one with no clear hits to count. More often you get a number that means little: a drum loop still gets a key, and a held chord with no beat can still get a tempo. If the song has no melody or no beat, ignore that half of the result."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Key BPM Tools","url":"https://keybpmtools.com/","dateModified":"2026-12-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Key BPM Tools","url":"https://keybpmtools.com/"}</script>
-  
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to find a song’s key and BPM","step":[{"@type":"HowToStep","name":"Choose one file","text":"Pick a song or drop it onto the page. If the song changes key or tempo partway through, use a clip of the part you care about."},{"@type":"HowToStep","name":"Read both results","text":"The key and its Camelot code appear together with the tempo. If the tempo reads twice as fast as you’d count it, or half as fast, switch to Half or Double."},{"@type":"HowToStep","name":"Check it by ear","text":"Press play. Hum the note where a phrase comes to rest and count along with the drums. If either one feels wrong, check the second candidate or tap the beat yourself."}]}</script>
+  <script type="module" src="/assets/ui/home.js?v=3fe95a7e4ecd"></script>
   <script defer src="/assets/stats.js?v=278479bccff4" data-site="Ed8uEScp" data-api="https://in.pvuv.ai" data-version="962e62760b4a"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-current="page">
       <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
       Key BPM Tools
     </a>
@@ -53,21 +56,80 @@
 </header>
 
 <main class="wrap" id="main">
-  <div class="intro">
-    <h1>Song key and BPM finder, plus practice tools</h1>
-    <p>Find the beat, learn a melody or bring a song into your range.</p>
-  </div>
-  <nav class="directory" aria-label="Choose a tool">
-    <a class="card" href="/bpm-finder/">
-      <div>
-        <h2>BPM Finder</h2>
-        <p>Check a track’s tempo or tap along to the beat.</p>
-        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-      </div>
-      <svg class="art dial" viewBox="0 0 200 144" aria-hidden="true">
+  <div class="heading"><div><h1>Song Key and BPM Finder</h1>
+      <p>Choose a song to see its key, Camelot code and tempo together.</p>
+</div>
+    <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your audio stays on your device.</div></div>
+  <div class="unit" data-tool="home" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120}">
+    <input hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" aria-label="Choose audio">
+    <span class="sr" aria-live="polite" id="announce"></span>
+    <section class="editor" aria-label="Song Key and BPM Finder">
+      <div class="phase" id="empty"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="pulse">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#pulse" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          
+          <div>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</div>
+      <div class="phase" id="busy" hidden><div class="drop screen" role="status">
+          <span class="label"></span>
+          <p class="status-title">Reading file…</p>
+          <div class="job">
+            <div class="row"><span class="hint"></span><span class="percent"></span></div>
+            <svg class="progress" viewBox="0 0 100 8" preserveAspectRatio="none" role="progressbar" aria-label="Audio analysis" aria-valuenow="0">
+              <rect width="0" height="8" fill="currentColor"/>
+            </svg>
+          <p class="hint" id="wait"></p></div>
+          <div class="row">
+            <button class="button quiet" id="stop">Cancel</button>
+            <button class="button solid" data-pick>Change file</button>
+          </div>
+        </div>
+</div>
+      <div class="phase" id="error" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></svg>
+          <div class="status" role="alert"><p class="status-title"></p><p></p></div>
+          <button class="button solid large" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+        </div>
+</div>
+      <div class="phase" id="result" hidden><div class="source row">
+          <div class="file">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13v2m4-4v6m4-4v2"/></svg>
+            <span></span><small class="time"></small>
+          </div>
+          <button class="button" id="change">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg>Change file
+          </button>
+        </div>
+<div class="screen combined">
+        <section class="display">
+          <h2 class="label">Estimated key</h2>
+          <div class="row reading">
+            <strong class="key"></strong>
+            <svg class="keyboard" viewBox="0 0 175 100" aria-hidden="true"></svg>
+          </div>
+          <div class="metadata">Camelot <b class="code"></b></div>
+
+          <p class="hint" id="missing-key" hidden>No clear key found. Try a clip with a clear melody.</p>
+        </section>
+        <section class="display">
+          <h2 class="label">Track tempo</h2>
+          <div class="row reading">
+            <div class="digits" aria-live="polite"><strong id="tempo"></strong><span class="suffix">BPM</span></div>
+            <svg class="art dial" viewBox="0 0 200 144" aria-hidden="true">
         <g transform="translate(100 111)" fill="none">
           <path d="M-86 0a86 86 0 0 1 172 0" stroke="var(--rule)" stroke-width="5"/>
-          <path d="M-86 0a86 86 0 0 1 46.96-76.63" stroke="var(--accent)" stroke-width="5"/>
+          <path id="arc" d="M-86 0a86 86 0 0 1 172 0" pathLength="160" stroke-dasharray="56 160" stroke="var(--accent)" stroke-width="5"/>
           <g stroke="currentColor">
             <g id="ticks">
               <path d="M0-78v11" stroke-width="2"/>
@@ -82,6 +144,170 @@
             <use href="#ticks" transform="rotate(67.5)"/><path d="M78 0h-11" stroke-width="2"/>
           </g>
           <g text-anchor="middle"><text x="-55" y="3">40</text><text x="-39" y="-35">80</text><text y="-51">120</text><text x="39" y="-35">160</text><text x="55" y="3">200</text></g>
+          <path d="M-2.6 14-1-82h2l1.6 96z" id="hand" transform="rotate(-27)" fill="var(--accent)"/>
+          <circle r="10" fill="currentColor"/><circle r="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+          </div>
+          <div class="choices">
+            <button class="button choice" aria-pressed="false"><span>Half</span><b></b></button>
+            <button class="button choice" aria-pressed="false"><span>Double</span><b></b></button>
+          </div>
+
+          <p class="hint" id="missing-tempo" hidden>No steady beat found. Try tapping it in BPM Finder.</p>
+        </section>
+      </div>
+      <div class="transport">
+          <button class="icon-button solid round play" type="button" aria-pressed="false" aria-label="Play audio">
+            <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>
+            <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></svg>
+          </button>
+          <span class="time" id="elapsed">00:00</span>
+          <div class="timeline">
+            <svg viewBox="0 0 840 80" preserveAspectRatio="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path id="peaks" d=""/>
+              <clipPath id="played"><rect width="0" height="80"/></clipPath>
+              <use href="#peaks" stroke="var(--active)" clip-path="url(#played)"/>
+            </svg>
+            <input class="seek" type="range" min="0" step="0.01" max="1" value="0" aria-label="Playback position in seconds">
+          </div>
+          <span class="time">00:00</span>
+        </div>
+
+      <div class="comparison">
+      <section>
+        <h2 class="label">Relative key</h2>
+        <div class="row"><span></span><span class="code"></span></div>
+      </section>
+      <section>
+        <h2 class="label">Second candidate</h2>
+        <div class="row"><span></span><span class="code"></span></div>
+        <p class="hint"></p>
+      </section>
+      <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></svg>The key is unclear. Check both by ear.</p>
+    </div>
+
+      <nav class="next-tools" aria-label="Check or change this result">
+        <a class="button" href="/bpm-finder/" data-result="tempo">Tap along to check the tempo</a>
+        <a class="button" href="/key-finder/" data-result="key">Compare the possible keys</a>
+        <a class="button" href="/pitch-changer/">Change the pitch or speed</a>
+      </nav>
+</div>
+      <div class="phase" id="unsupported" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="17" rx="2.5"/><path d="M2 8h20M6 5.5h.2M9 5.5h.2M12 11v3m0 3v.1"/></svg>
+          <div class="status">
+            <p class="status-title">Browser update needed</p>
+            <p>To analyze audio on this device, update your browser or open this page in a newer one.</p>
+          </div>
+          <button class="button large" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+        </div>
+</div>
+    </section>
+    
+  </div>
+  <article class="guide">
+    <div class="brief"><p class="answer" data-answer>Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.</p>
+    <dl class="tool-facts" data-facts><div><dt>Price</dt> <dd>Free</dd></div>
+<div><dt>Sign-up</dt> <dd>None</dd></div>
+<div><dt>Where it runs</dt> <dd>In your browser</dd></div>
+<div><dt>Max file size</dt> <dd><span>200 MB on desktop</span> <span>80 MB on mobile</span></dd></div>
+<div><dt>Max length</dt> <dd><span>15 minutes on desktop</span> <span>10 minutes on mobile</span></dd></div>
+<div><dt>Formats</dt> <dd>MP3, WAV, M4A, FLAC, OGG <span>Support varies by browser.</span></dd></div>
+</dl></div>
+    <h2>How to find a song’s key and BPM</h2>
+    <ol class="steps">
+      <li><h3>Choose one file</h3><p>Pick a song or drop it onto the page. If the song changes key or tempo partway through, use a clip of the part you care about.</p></li>
+      <li><h3>Read both results</h3><p>The key and its Camelot code appear together with the tempo. If the tempo reads twice as fast as you’d count it, or half as fast, switch to Half or Double.</p></li>
+      <li><h3>Check it by ear</h3><p>Press play. Hum the note where a phrase comes to rest and count along with the drums. If either one feels wrong, check the second candidate or tap the beat yourself.</p></li>
+    </ol>
+    <div class="answers">
+      <section>
+        <h2>What the key and tempo are good for</h2>
+        <h3>Mixing one track into another</h3>
+        <p>DJs look for two things: tempos that are close, and keys that share most of their notes. Camelot codes put those keys side by side. Stay on the same code, move one number up or down, or keep the number and swap the letter.</p>
+        <table class="reference">
+          <caption>Keys that mix easily with A minor (8A)</caption>
+          <thead><tr><th scope="col">Move</th><th scope="col">Camelot</th><th scope="col">Key</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Same code</th><td>8A</td><td>A minor</td></tr>
+            <tr><th scope="row">One number down</th><td>7A</td><td>D minor</td></tr>
+            <tr><th scope="row">One number up</th><td>9A</td><td>E minor</td></tr>
+            <tr><th scope="row">Same number, other letter</th><td>8B</td><td>C major</td></tr>
+          </tbody>
+        </table>
+        <p>Watch the tempo too. If your player has no key lock, speeding a track up by about 6% raises it by one semitone. A minor becomes B♭ minor (the tool writes it as A# minor), which is 3A, a long way from 8A.</p>
+        <h3>Fitting a sample to a project</h3>
+        <p>Divide the project tempo by the sample tempo to get the speed you need. A 100 BPM loop in a 110 BPM project has to play at 110 ÷ 100, or 1.10×. For the key, count the semitones between the two. A sample in A minor needs to go up three to land in C minor. You can make both changes in <a href="/pitch-changer/">Pitch Changer</a>.</p>
+        <h3>Choosing a key to sing in</h3>
+        <p>Once you know the original key, you can name the one you end up in. If a song in G major sits too high and you bring it down two semitones, tell the band you’re singing it in F major. The tempo stays where it was, so your count-in doesn’t change.</p>
+      </section>
+      <div>
+        <section>
+          <h2>When a result looks wrong</h2>
+          <h3>The tempo is half or double</h3>
+          <p>A slow song with busy hi-hats can be counted at 70 or at 140, and both counts line up with the drums. Pick the one you’d tap your foot to. The tool leaves out a half-time count below 40 BPM and a double-time count above 220 BPM.</p>
+          <h3>The key is a close relative</h3>
+          <p>C major and A minor use the same seven notes, so one can be taken for the other. Listen to the last chord of the chorus. If it feels finished on A, trust A minor. <a href="/key-finder/">Key Finder</a> lists the Camelot code and relative key for all 24 keys.</p>
+          <h3>The song changes partway</h3>
+          <p>You get one key and one tempo for the whole file. A lift into a new key for the last chorus, or a slow intro with no drums, can pull the estimate away from the part you hear most. Cut out the section you want and run that on its own.</p>
+        </section>
+        <section class="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>Can I find the key and BPM of a song at the same time?</summary>
+            <p>Yes, one file gives you both. If the tool can’t estimate one of them, you still get the other, and the missing one shows a dash.</p>
+          </details>
+          <details>
+            <summary>Can I paste a YouTube or Spotify link?</summary>
+            <p>No, the tool reads audio files you already have. If a song is playing somewhere else, you can still tap along in <a href="/bpm-finder/">BPM Finder</a> to get its tempo.</p>
+          </details>
+          <details>
+            <summary>Which files can I use?</summary>
+            <p>MP3, WAV, M4A, FLAC and OGG, as long as your browser can play them. The limit is 200 MB and 15 minutes on a computer, or 80 MB and 10 minutes on a phone.</p>
+          </details>
+          <details>
+            <summary>Is my song uploaded?</summary>
+            <p>No, your browser does the work and the file stays on your device. There’s no account to create.</p>
+          </details>
+          <details>
+            <summary>Why does another site show a different key or BPM?</summary>
+            <p>Both are estimates, and each tool makes them in its own way. The usual differences are a tempo that’s half or double, or a relative key such as C major in place of A minor. Play the song and check which one fits.</p>
+          </details>
+          <details>
+            <summary>Why is the key or the BPM missing?</summary>
+            <p>That’s rare. It takes a clip that’s close to silent, or one with no clear hits to count. More often you get a number that means little: a drum loop still gets a key, and a held chord with no beat can still get a tempo. If the song has no melody or no beat, ignore that half of the result.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="more">
+    <h2>More music practice tools</h2>
+    <p class="site-intro">Key BPM Tools is a set of music practice tools for working with your own recordings. BPM Finder, Key Finder, Pitch Changer and MP3 to MIDI Converter are free and run on your device. Vocal Remover and Stem Splitter are paid, need an account and upload your audio.</p>
+    <nav class="directory" aria-label="Choose a tool">
+    <a class="card" href="/bpm-finder/">
+      <div>
+        <h3>BPM Finder</h3>
+        <p>Check a track’s tempo or tap along to the beat.</p>
+        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </div>
+      <svg class="art dial" viewBox="0 0 200 144" aria-hidden="true">
+        <g transform="translate(100 111)" fill="none">
+          <path d="M-86 0a86 86 0 0 1 172 0" stroke="var(--rule)" stroke-width="5"/>
+          <path d="M-86 0a86 86 0 0 1 46.96-76.63" stroke="var(--accent)" stroke-width="5"/>
+          <g stroke="currentColor">
+            <g id="card-ticks">
+              <path d="M0-78v11" stroke-width="2"/>
+              <path d="M0-78v5" transform="rotate(4.5)"/>
+              <path d="M0-78v5" transform="rotate(9)"/>
+              <path d="M0-78v5" transform="rotate(13.5)"/>
+              <path d="M0-78v5" transform="rotate(18)"/>
+            </g>
+            <use href="#card-ticks" transform="rotate(-90)"/><use href="#card-ticks" transform="rotate(-67.5)"/>
+            <use href="#card-ticks" transform="rotate(-45)"/><use href="#card-ticks" transform="rotate(-22.5)"/>
+            <use href="#card-ticks" transform="rotate(22.5)"/><use href="#card-ticks" transform="rotate(45)"/>
+            <use href="#card-ticks" transform="rotate(67.5)"/><path d="M78 0h-11" stroke-width="2"/>
+          </g>
+          <g text-anchor="middle"><text x="-55" y="3">40</text><text x="-39" y="-35">80</text><text y="-51">120</text><text x="39" y="-35">160</text><text x="55" y="3">200</text></g>
           <path d="M-2.6 14-1-82h2l1.6 96z" transform="rotate(-27)" fill="var(--accent)"/>
           <circle r="10" fill="currentColor"/><circle r="4" fill="var(--accent)"/>
         </g>
@@ -89,7 +315,7 @@
     </a>
     <a class="card" href="/key-finder/">
       <div>
-        <h2>Key Finder</h2>
+        <h3>Key Finder</h3>
         <p>Estimate the key and see its relative key and Camelot code.</p>
         <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </div>
@@ -112,7 +338,7 @@
     </a>
     <a class="card" href="/pitch-changer/">
       <div>
-        <h2>Pitch Changer</h2>
+        <h3>Pitch Changer</h3>
         <p>Shift the key, slow down a phrase or loop a tricky part.</p>
         <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </div>
@@ -138,7 +364,7 @@
     </a>
     <a class="card" href="/mp3-to-midi/">
       <div>
-        <h2>MP3 to MIDI</h2>
+        <h3>MP3 to MIDI</h3>
         <p>Turn a clear melody into a MIDI file and preview the notes.</p>
         <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </div>
@@ -158,7 +384,7 @@
     </a>
       <a class="card" href="/vocal-remover/">
       <div>
-        <h2>Vocal Remover</h2>
+        <h3>Vocal Remover</h3>
         <p>Make a karaoke backing track from a song. Paid, with free minutes to start.</p>
         <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </div>
@@ -173,7 +399,7 @@
     </a>
     <a class="card" href="/stem-splitter/">
       <div>
-        <h2>Stem Splitter</h2>
+        <h3>Stem Splitter</h3>
         <p>Split a song into vocals, drums, bass and other. Paid, with free minutes to start.</p>
         <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
       </div>
@@ -184,13 +410,10 @@
       </svg>
     </a>
   </nav>
-  <ul class="facts">
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Four tools are free</li>
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a7 6 0 0 1 11-5m1 4 2 2 5-6"/></svg>No sign-up for the free tools</li>
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>The free tools run on your device</li>
-  </ul>
-  <p class="site-intro">Key BPM Tools is a collection of music practice tools, including paid audio separation. Use BPM Finder to check the tempo or tap out the beat. Key Finder suggests a key and shows its Camelot code. Pitch Changer lets you slow down a tricky passage or move a song into your vocal range. MP3 to MIDI Converter turns a melody into notes you can edit. These four tools work locally. Vocal Remover and Stem Splitter require an account and upload audio.</p>
-<p class="updated">Last updated: <time datetime="2026-12-28">December 28, 2026</time></p>
+  </section>
+    
+    <p class="updated">Last updated: <time datetime="2026-12-29">December 29, 2026</time></p>
+  </article>
 </main>
 <footer class="wrap foot">
   <a class="brand" href="/">

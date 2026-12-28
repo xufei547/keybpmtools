@@ -1,6 +1,5 @@
 import { $, analyze, progress, show, start } from './common.js'
 import { transport } from './player.js'
-import { toMono } from '../audio/decode.js'
 import { clock, bpmText } from './values.js'
 
 const storageKey = 'practice.result'
@@ -25,39 +24,51 @@ function original(file, duration, signal) {
   }, signal)
 }
 
+export function handoff(link, data) {
+  link.onclick = () => {
+    try {
+      if (data) sessionStorage.setItem(storageKey, JSON.stringify({ ...data, target: link.pathname }))
+      else sessionStorage.removeItem(storageKey)
+    } catch { /* The destination still works with storage disabled. */ }
+  }
+}
+
 export function finder(tool, render) {
+  const home = tool === 'home'
   const tempoPage = tool === 'bpm'
   const link = $('.crosslink')
   function display(data) {
     const { name, tempo, key } = data
-    const other = tempoPage ? key.name : tempo.bpm && bpmText(tempo.bpm) + ' BPM'
+    if (home) return show('result', render(data))
+    const other = tempoPage ? key?.name : tempo?.bpm && bpmText(tempo.bpm) + ' BPM'
     link.hidden = !other
     $('.crosslink span').textContent = other || ''
     link.setAttribute('aria-label', (other || '') + '. Open ' + (tempoPage ? 'Key' : 'BPM') + ' Finder')
-    link.onclick = () => {
-      try {
-        sessionStorage.setItem(storageKey, JSON.stringify({ ...data, target: link.pathname }))
-      } catch { /* The destination still works with storage disabled. */ }
-    }
+    handoff(link, data)
     $('.file span').textContent = name
     show('result', render(tempoPage ? tempo : key))
   }
-  start(async ({ file, audio, signal, fail }) => {
-    const title = tempoPage ? 'Finding the beat…' : 'Estimating key…'
+  start(async ({ file, audio, signal, fail, toMono }) => {
+    const title = home ? 'Finding the key and tempo…' : tempoPage ? 'Finding the beat…' : 'Estimating key…'
     progress(title, 'Analyzing tempo', 0)
     const { key, tempo } = await analyze(toMono(audio.channels), audio.sampleRate, signal,
       ({ stage, ratio }) => progress(title, 'Analyzing ' + stage, ratio))
     if (signal.aborted) return
-    const error = (tempoPage ? tempo : key).error
-    if (error) return fail(error)
+    if (home) {
+      if (tempo.error && key.error) return fail('no_result')
+    } else {
+      const error = (tempoPage ? tempo : key).error
+      if (error) return fail(error)
+    }
     original(file, audio.duration, signal)
     // Omit beat timestamps and all audio from the navigation handoff.
-    display({ name: file.name, key, tempo: { bpm: tempo.bpm, candidates: tempo.candidates } })
-  }, () => {
+    display({ name: file.name, key: key.error ? null : key,
+      tempo: tempo.error ? null : { bpm: tempo.bpm, candidates: tempo.candidates } })
+  }, home ? undefined : () => {
     try {
       const data = JSON.parse(sessionStorage.getItem(storageKey))
       sessionStorage.removeItem(storageKey)
-      if (data?.target !== location.pathname) return
+      if (data?.target !== location.pathname || !(tempoPage ? data.tempo?.bpm : data.key?.name)) return
       $('.transport').hidden = true
       display(data)
     } catch { /* Unavailable storage or stale results. */ }

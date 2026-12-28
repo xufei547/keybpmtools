@@ -1,4 +1,3 @@
-import { decodeFile } from '../audio/decode.js'
 import { clock, limitsFor, errorText, percent, waveform } from './values.js'
 
 export const $ = selector => document.querySelector(selector)
@@ -14,7 +13,7 @@ export function show(id, message) {
 }
 
 export function progress(title, label, ratio, hint = '') {
-  $('#busy h2').textContent = title
+  $('#busy .status-title').textContent = title
   $('#busy .job .hint').textContent = label
   $('#wait').textContent = hint
   const bar = $('#busy .progress')
@@ -94,8 +93,8 @@ export async function start(ready, restore, prepare) {
       if (signal.aborted) return
       job.abort()
       const [title, tip] = errorText(code, limits)
-      $('#error h2').textContent = title
-      $('#error p').textContent = tip
+      $('#error .status-title').textContent = title
+      $('#error .status-title + p').textContent = tip
       show('error', title + '. ' + tip)
     }
     if (files.length > 1) return fail('many')
@@ -105,12 +104,14 @@ export async function start(ready, restore, prepare) {
     show('busy')
     try {
       const preparation = prepare?.(signal)
+      const { decodeFile, toMono } = await import('../audio/decode.js')
+      if (signal.aborted) return
       const audio = await decodeFile(file, limits)
       if (signal.aborted) return
       $('.file span').textContent = file.name
       $('.file .time').textContent = clock(audio.duration)
       $('#peaks').setAttribute('d', waveform(audio.channels))
-      await ready({ file, audio, signal, fail, preparation })
+      await ready({ file, audio, signal, fail, preparation, toMono })
     } catch (error) {
       fail(error.code)
     }

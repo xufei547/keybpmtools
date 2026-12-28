@@ -1,27 +1,10 @@
 import { $ } from './common.js'
 import { finder } from './finder.js'
 import { createTapTempo } from '../audio/tap.js'
-import { clamp, bpmText, acceptTap } from './values.js'
+import { bpmText, acceptTap } from './values.js'
+import { renderTempo } from './readings.js'
 
-finder('bpm', ({ bpm, candidates }) => {
-  const buttons = [...document.querySelectorAll('.choice')]
-  function select(value, choice) {
-    const arc = clamp(value - 40, 0, 160)
-    $('#tempo').textContent = bpmText(value)
-    $('#arc').setAttribute('stroke-dasharray', arc + ' 160')
-    $('#hand').setAttribute('transform', 'rotate(' + (arc * 180 / 160 - 90) + ')')
-    buttons.forEach(button => button.setAttribute('aria-pressed', choice === button))
-  }
-  buttons.forEach((button, i) => {
-    const option = candidates.find(c => c.label === ['half', 'double'][i])
-    button.hidden = !option
-    if (!option) return
-    button.querySelector('b').textContent = bpmText(option.bpm)
-    button.onclick = () => button.getAttribute('aria-pressed') === 'true' ? select(bpm) : select(option.bpm, button)
-  })
-  select(bpm)
-  return 'Track tempo ' + bpmText(bpm) + ' BPM'
-})
+finder('bpm', renderTempo)
 
 const tap = createTapTempo()
 const marks = document.querySelectorAll('.beats i')

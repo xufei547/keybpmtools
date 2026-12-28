@@ -67,7 +67,7 @@ function preview(notes, bpm, name, signal) {
   const duration = notes.reduce((end, n) => Math.max(end, n.startSec + n.durationSec), 0)
   const count = notes.length + (notes.length === 1 ? ' note' : ' notes')
   const tempo = bpmText(bpm) + ' BPM'
-  $('.roll h2').textContent = count
+  $('.roll .status-title').textContent = count
   $('.roll .time').textContent = tempo
   $('#confirm').hidden = true
   $('#apply').hidden = true
@@ -81,8 +81,8 @@ function preview(notes, bpm, name, signal) {
   }, signal)
   const save = $('#save')
   const filename = fileName(name, 'mid')
-  $('#save h2').textContent = filename
-  $('#save p').textContent = count + ' · ' + tempo + ' · 1 track'
+  $('#save .status-title').textContent = filename
+  $('#save .hint').textContent = count + ' · ' + tempo + ' · 1 track'
   $('#midi').onclick = () => save.showModal()
   $('#save .solid').onclick = () => download(notesToMidi(notes, { bpm }), 'audio/midi', filename)
   show('result', count + ', ' + tempo)
@@ -109,7 +109,7 @@ function ready({ file, audio, signal, fail, preparation }) {
     range = value
     const tooLong = range.end - range.start > limit + 1e-8
     $('#convert').disabled = $('#apply').disabled = tooLong
-    $('#confirm h2').textContent = tooLong ? 'Select a shorter passage'
+    $('#confirm .status-title').textContent = tooLong ? 'Select a shorter passage'
       : audio.duration > limit ? 'Choose up to ' + limit / 60 + ' minutes' : 'Choose a passage'
     if (changed && !$('.roll').hidden) {
       $('#apply').hidden = false

@@ -1,9 +1,10 @@
 # Key BPM Tools
 
-> Key BPM Tools is a collection of music practice tools, including paid audio separation.
+> Key BPM Tools is a set of music practice tools for working with your own recordings.
 
 ## Tools
 
+- [Song Key and BPM Finder](https://keybpmtools.com/): Choose a song to see its key, Camelot code and tempo together. Free. No sign-up required. Runs in your browser.
 - [BPM Finder](https://keybpmtools.com/bpm-finder/): Find the tempo of a recording or tap along to the beat. Free. No sign-up required. Runs in your browser.
 - [Key Finder](https://keybpmtools.com/key-finder/): Estimate a song’s key and compare two possible matches. Free. No sign-up required. Runs in your browser.
 - [Pitch Changer](https://keybpmtools.com/pitch-changer/): Change pitch and speed independently. Free. No sign-up required. Runs in your browser.
