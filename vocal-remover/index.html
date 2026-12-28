@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob: https://stems-api.keybpmtools.com; connect-src 'self' https://stems-api.keybpmtools.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://app.keybpmtools.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocal Remover: Make a Karaoke Backing Track | Key BPM Tools</title>
+  <meta name="description" content="Remove vocals from a song to make a karaoke backing track. 6 free minutes for new accounts, then $5 for 30 minutes. MP3, WAV or FLAC up to 10 minutes.">
+  <link rel="canonical" href="https://keybpmtools.com/vocal-remover/">
+  <meta property="og:title" content="Vocal Remover: Make a Karaoke Backing Track | Key BPM Tools">
+  <meta property="og:description" content="Remove vocals from a song to make a karaoke backing track. 6 free minutes for new accounts, then $5 for 30 minutes. MP3, WAV or FLAC up to 10 minutes.">
+  <meta property="og:url" content="https://keybpmtools.com/vocal-remover/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Key BPM Tools">
+  <meta property="og:image" content="https://keybpmtools.com/og-vocal.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Key BPM Tools Vocal Remover">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=15ccb97439a3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vocal Remover","description":"Vocal Remover on Key BPM Tools splits a song into a voice and a backing track. Sign in, choose two tracks and check the minute cost before uploading to our servers. Our processor fal.ai separates the parts. A 30-minute pack costs $5. Listen to either part or download both.","url":"https://keybpmtools.com/vocal-remover/","browserRequirements":"Web Audio","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":false,"dateModified":"2026-12-28","offers":[{"@type":"Offer","price":5,"priceCurrency":"USD","name":"Minute pack"},{"@type":"Offer","price":9.99,"priceCurrency":"USD","name":"Monthly subscription"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the vocal remover free?","acceptedAnswer":{"@type":"Answer","text":"New accounts get 6 free minutes once, after email verification. After that, a pack costs $5 for 30 minutes, or a subscription costs $9.99 a month for 120 minutes."}},{"@type":"Question","name":"Which files can I upload?","acceptedAnswer":{"@type":"Answer","text":"You can upload MP3, WAV, M4A (AAC), FLAC and OGG (Opus) files, up to 50 MB and 10 minutes each."}},{"@type":"Question","name":"How long does it take to remove the vocals?","acceptedAnswer":{"@type":"Answer","text":"In our tests, most files were ready in 30 seconds to two minutes. Uploading adds to that, and busy periods can take longer."}},{"@type":"Question","name":"Can I remove vocals completely?","acceptedAnswer":{"@type":"Answer","text":"Some voice may remain, especially where the singer and guitar share a note. Check a quiet verse and a loud chorus before deciding whether the result works for practice."}},{"@type":"Question","name":"Which file should I save for karaoke?","acceptedAnswer":{"@type":"Answer","text":"Download Instrumental, a WAV file with the backing part at its original level. Save Vocals separately if you want a reference for the words or melody later."}},{"@type":"Question","name":"How long do my files stay available?","acceptedAnswer":{"@type":"Answer","text":"Your original upload is automatically deleted after about 24 hours. Come back within 24 hours and the tool can open your latest job again. Download anything you want to keep. Tracks over 30 MB are available for about 24 hours. Copies of smaller tracks stay in our storage, linked to your account, with no automatic expiry. Email support@keybpmtools.com to request deletion. If you ask us to delete your account, its saved tracks are deleted too."}},{"@type":"Question","name":"Can I share my instrumental with an audience?","acceptedAnswer":{"@type":"Answer","text":"Check the permissions for the recording and composition first. Paying for separation does not give you permission to publish or perform someone else’s work."}},{"@type":"Question","name":"Can I use a different key for the chorus?","acceptedAnswer":{"@type":"Answer","text":"Save the instrumental and open it in Pitch Changer. Try a small shift and sing the highest line before settling on a comfortable key."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"Vocal Remover","item":"https://keybpmtools.com/vocal-remover/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to make a karaoke backing track","step":[{"@type":"HowToStep","name":"Choose a take","text":"Pick a recording you have permission to upload, process and download. Use the clearest mix you have. If you have both a phone recording of a rehearsal and the original rehearsal mix, try the mix first."},{"@type":"HowToStep","name":"Check the cost","text":"Choose two tracks for voice and accompaniment. Read the length and the minutes needed, then start the split. Once processing is under way you can leave and open the tracks later from this page. When the parts are ready, listen to a few bars of the verse and chorus."},{"@type":"HowToStep","name":"Rehearse the entrance","text":"Play both tracks. Lower the vocal level until you can hear your own voice comfortably. Mute the singer for a second pass. If you miss an entrance, bring the guide voice back and repeat that line."}]}</script>
+  <script defer src="/assets/stems/host.js?v=a92658943677"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+      Key BPM Tools
+    </a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/bpm-finder/">BPM Finder</a>
+      <a href="/key-finder/">Key Finder</a>
+      <a href="/pitch-changer/">Pitch Changer</a>
+      <a href="/mp3-to-midi/">MP3 to MIDI</a>
+    <a href="/vocal-remover/" aria-current="page">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+    <details class="menu">
+      <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="nav" aria-label="Tools">
+        <a href="/bpm-finder/">BPM Finder</a>
+        <a href="/key-finder/">Key Finder</a>
+        <a href="/pitch-changer/">Pitch Changer</a>
+        <a href="/mp3-to-midi/">MP3 to MIDI</a>
+      <a href="/vocal-remover/" aria-current="page">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="heading"><div><h1>Vocal Remover</h1>
+<p>Make a backing track and bring the singer back when you need a cue.</p>
+</div>
+    <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Uploads go to our servers and fal.ai.</div></div>
+  <section class="stem-unit"><iframe class="stem-frame" title="Audio separation" src="https://app.keybpmtools.com/app/?from=vocal-remover" height="480"></iframe></section>
+  <article class="guide">
+    <div class="brief"><p class="answer" data-answer>Vocal Remover on Key BPM Tools splits a song into a voice and a backing track. Sign in, choose two tracks and check the minute cost before uploading to our servers. Our processor fal.ai separates the parts. A 30-minute pack costs $5. Listen to either part or download both.</p>
+    <dl class="tool-facts" data-facts><div><dt>Price</dt><dd>6 free minutes for new accounts after email verification · $5 for 30 minutes · $9.99 monthly</dd></div><div><dt>Sign-up</dt><dd>Required</dd></div><div><dt>Processor</dt><dd>fal.ai</dd></div><div><dt>File size</dt><dd>50 MB</dd></div><div><dt>Duration</dt><dd>10 minutes</dd></div><div><dt>Formats</dt><dd>MP3, WAV, M4A (AAC), FLAC, OGG (Opus)</dd></div><div><dt>Export</dt><dd>Vocals and instrumental</dd></div></dl></div>
+    <h2>How to make a karaoke backing track</h2>
+<ol class="steps">
+<li><h3>Choose a take</h3><p>Pick a recording you have permission to upload, process and download. Use the clearest mix you have. If you have both a phone recording of a rehearsal and the original rehearsal mix, try the mix first.</p></li>
+<li><h3>Check the cost</h3><p>Choose two tracks for voice and accompaniment. Read the length and the minutes needed, then start the split. Once processing is under way you can leave and open the tracks later from this page. When the parts are ready, listen to a few bars of the verse and chorus.</p></li>
+<li><h3>Rehearse the entrance</h3><p>Play both tracks. Lower the vocal level until you can hear your own voice comfortably. Mute the singer for a second pass. If you miss an entrance, bring the guide voice back and repeat that line.</p></li>
+</ol>
+<div class="answers"><section><h2>Reading the two parts</h2>
+<p>The vocal isolator estimates which sounds belong to the singer. Some backing vocals may follow the lead, while a long echo can stay with the band. Listen at a moderate volume before turning a part up.</p>
+<table class="reference"><caption>Listening choices for rehearsal</caption><thead><tr><th>Goal</th><th>Control</th></tr></thead><tbody>
+<tr><td>Hear the phrasing</td><td>Solo Vocals</td></tr>
+<tr><td>Sing without a guide</td><td>Mute Vocals</td></tr>
+<tr><td>Keep a quiet cue</td><td>Lower the vocal slider</td></tr>
+</tbody></table>
+<h3>Plan a practice pass</h3><p>Start one bar before a tricky phrase. Count the beats under the last word of the previous line. Listen for the breath before the next entry, then try it with the instrumental alone. A snare hit or a chord change can make a useful cue once the singer drops out.</p>
+<h3>Choose a length</h3><p>Each job uses 3, 6 or 10 minutes. Pick the smallest tier that covers the whole file. The server measures it again. If the job fails, your minutes are returned. Check <a href="/pricing/">Pricing</a> before starting another take.</p></section>
+<section class="faq"><h2>Common questions</h2>
+<details><summary>Is the vocal remover free?</summary><p>New accounts get 6 free minutes once, after email verification. After that, a pack costs $5 for 30 minutes, or a subscription costs $9.99 a month for 120 minutes.</p></details>
+<details><summary>Which files can I upload?</summary><p>You can upload MP3, WAV, M4A (AAC), FLAC and OGG (Opus) files, up to 50 MB and 10 minutes each.</p></details>
+<details><summary>How long does it take to remove the vocals?</summary><p>In our tests, most files were ready in 30 seconds to two minutes. Uploading adds to that, and busy periods can take longer.</p></details>
+<details><summary>Can I remove vocals completely?</summary><p>Some voice may remain, especially where the singer and guitar share a note. Check a quiet verse and a loud chorus before deciding whether the result works for practice.</p></details>
+<details><summary>Which file should I save for karaoke?</summary><p>Download Instrumental, a WAV file with the backing part at its original level. Save Vocals separately if you want a reference for the words or melody later.</p></details>
+<details><summary>How long do my files stay available?</summary><p>Your original upload is automatically deleted after about 24 hours. Come back within 24 hours and the tool can open your latest job again. Download anything you want to keep. Tracks over 30 MB are available for about 24 hours. Copies of smaller tracks stay in our storage, linked to your account, with no automatic expiry. Email support@keybpmtools.com to request deletion. If you ask us to delete your account, its saved tracks are deleted too.</p></details>
+<details><summary>Can I share my instrumental with an audience?</summary><p>Check the permissions for the recording and composition first. Paying for separation does not give you permission to publish or perform someone else’s work.</p></details>
+<details><summary>Can I use a different key for the chorus?</summary><p>Save the instrumental and open it in Pitch Changer. Try a small shift and sing the highest line before settling on a comfortable key.</p></details>
+</section></div>
+    <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/key-finder/"><span>Key Finder <span class="purpose">Estimate a song’s key and compare two possible matches.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change pitch and speed independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/mp3-to-midi/"><span>MP3 to MIDI Converter <span class="purpose">Turn a clear melody into notes you can hear and edit.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/stem-splitter/"><span>Stem Splitter <span class="purpose">Pull out a bass line, follow the drums or make room for your own part.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
+    <p class="updated">Last updated: <time datetime="2026-12-28">December 28, 2026</time></p>
+  </article>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+    Key BPM Tools
+  </a>
+  <aside aria-label="Site information">
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
+    <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
+  <a href="/pricing/">Pricing</a><a href="/terms/">Terms</a></aside>
+</footer>
+
+</body>
+</html>
