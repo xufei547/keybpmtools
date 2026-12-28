@@ -88,7 +88,7 @@ function preview(notes, bpm, name, signal) {
   show('result', count + ', ' + tempo)
 }
 
-function ready({ file, audio, signal, fail, preparation }) {
+function ready({ file, sample, audio, signal, fail, preparation }) {
   let range, task, playback
   function cancel() {
     if (task) {
@@ -116,8 +116,7 @@ function ready({ file, audio, signal, fail, preparation }) {
       announce('Use selection to update the notes.')
     }
   })
-  confirm()
-  $('#convert').onclick = $('#apply').onclick = async () => {
+  async function convert() {
     if (preparation.failed) return fail('model')
     cancel()
     task = new AbortController()
@@ -154,6 +153,9 @@ function ready({ file, audio, signal, fail, preparation }) {
       if (!current.aborted) fail(model ? 'failed' : 'model')
     }
   }
+  $('#convert').onclick = $('#apply').onclick = convert
+  if (sample) return convert()
+  confirm()
 }
 
 start(ready, undefined, prepare)

@@ -31,6 +31,7 @@ export function limitsFor(limits, mobile) {
 
 export function errorText(code, limits) {
   return ({
+    sample: ['Couldn’t load the sample', 'Check your connection and try again, or choose your own file.'],
     too_large: ['This file is too large', 'Choose a recording up to ' + limits.mb + ' MB.'],
     too_long: ['This recording is too long', 'Try a clip that lasts ' + limits.minutes + ' minutes or less.'],
     decode_failed: ['We couldn’t read this file', 'Try a different copy or another format, such as WAV.'],

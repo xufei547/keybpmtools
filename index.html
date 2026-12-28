@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=02f817da2354">
+  <link rel="stylesheet" href="/assets/style.css?v=901d74be9b39">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Song Key and BPM Finder","description":"Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.","url":"https://keybpmtools.com/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-29","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I find the key and BPM of a song at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes, one file gives you both. If the tool can’t estimate one of them, you still get the other, and the missing one shows a dash."}},{"@type":"Question","name":"Can I paste a YouTube or Spotify link?","acceptedAnswer":{"@type":"Answer","text":"No, the tool reads audio files you already have. If a song is playing somewhere else, you can still tap along in BPM Finder to get its tempo."}},{"@type":"Question","name":"Which files can I use?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, FLAC and OGG, as long as your browser can play them. The limit is 200 MB and 15 minutes on a computer, or 80 MB and 10 minutes on a phone."}},{"@type":"Question","name":"Is my song uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, your browser does the work and the file stays on your device. There’s no account to create."}},{"@type":"Question","name":"Why does another site show a different key or BPM?","acceptedAnswer":{"@type":"Answer","text":"Both are estimates, and each tool makes them in its own way. The usual differences are a tempo that’s half or double, or a relative key such as C major in place of A minor. Play the song and check which one fits."}},{"@type":"Question","name":"Why is the key or the BPM missing?","acceptedAnswer":{"@type":"Answer","text":"That’s rare. It takes a clip that’s close to silent, or one with no clear hits to count. More often you get a number that means little: a drum loop still gets a key, and a held chord with no beat can still get a tempo. If the song has no melody or no beat, ignore that half of the result."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Key BPM Tools","url":"https://keybpmtools.com/","dateModified":"2026-12-29"}</script>
@@ -60,7 +60,7 @@
       <p>Choose a song to see its key, Camelot code and tempo together.</p>
 </div>
     <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your audio stays on your device.</div></div>
-  <div class="unit" data-tool="home" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120}">
+  <div class="unit" data-tool="home" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120, &quot;sample&quot;: &quot;/samples/merrier-clip.mp3?v=5f189d1fc14e&quot;}">
     <input hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" aria-label="Choose audio">
     <span class="sr" aria-live="polite" id="announce"></span>
     <section class="editor" aria-label="Song Key and BPM Finder">
@@ -74,8 +74,8 @@
             <path d="M155 4v68"/>
           </svg>
           
-          <div>
-            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          <div class="picker-actions">
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button><button class="button quiet" type="button" data-sample>Try a sample</button>
           </div>
           <p class="hint">or drop an audio file here</p>
           <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
@@ -99,7 +99,8 @@
       <div class="phase" id="error" hidden><div class="drop screen">
           <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></svg>
           <div class="status" role="alert"><p class="status-title"></p><p></p></div>
-          <button class="button solid large" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+          <div class="picker-actions"><button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+            <button class="button" type="button" data-retry hidden>Try again</button></div>
         </div>
 </div>
       <div class="phase" id="result" hidden><div class="source row">
@@ -204,6 +205,7 @@
 </div>
     </section>
     
+    <p class="sample-credit hint" hidden>Sample: a clip of “The Merrier” by Josh Woodward, CC BY 4.0. <a href="/licenses/#samples">Credits</a></p>
   </div>
   <article class="guide">
     <div class="brief"><p class="answer" data-answer>Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.</p>

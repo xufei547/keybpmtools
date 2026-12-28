@@ -48,7 +48,7 @@ export function finder(tool, render) {
     $('.file span').textContent = name
     show('result', render(tempoPage ? tempo : key))
   }
-  start(async ({ file, audio, signal, fail, toMono }) => {
+  start(async ({ file, sample, audio, signal, fail, toMono }) => {
     const title = home ? 'Finding the key and tempo…' : tempoPage ? 'Finding the beat…' : 'Estimating key…'
     progress(title, 'Analyzing tempo', 0)
     const { key, tempo } = await analyze(toMono(audio.channels), audio.sampleRate, signal,
@@ -62,13 +62,14 @@ export function finder(tool, render) {
     }
     original(file, audio.duration, signal)
     // Omit beat timestamps and all audio from the navigation handoff.
-    display({ name: file.name, key: key.error ? null : key,
+    display({ name: file.name, sample, key: key.error ? null : key,
       tempo: tempo.error ? null : { bpm: tempo.bpm, candidates: tempo.candidates } })
   }, home ? undefined : () => {
     try {
       const data = JSON.parse(sessionStorage.getItem(storageKey))
       sessionStorage.removeItem(storageKey)
       if (data?.target !== location.pathname || !(tempoPage ? data.tempo?.bpm : data.key?.name)) return
+      $('.sample-credit').hidden = data.sample !== true
       $('.transport').hidden = true
       display(data)
     } catch { /* Unavailable storage or stale results. */ }

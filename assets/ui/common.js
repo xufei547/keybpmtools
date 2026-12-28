@@ -73,8 +73,8 @@ export async function start(ready, restore, prepare) {
     $('#stop').onclick = reset
     show('empty', 'Choose a file')
   }
-  async function read(files) {
-    if (!files.length || !await available) return
+  async function read(files, sample = false) {
+    if ((!sample && !files.length) || !await available) return
     modal?.close()
     job?.abort()
     job = new AbortController()
@@ -87,7 +87,7 @@ export async function start(ready, restore, prepare) {
       }
       $('#stop').onclick = reset
     }, { once: true })
-    const file = files[0]
+    let file = files[0]
     const limits = limitsFor(options.limits, matchMedia('(max-width: 780px) and (pointer: coarse)').matches)
     function fail(code) {
       if (signal.aborted) return
@@ -95,10 +95,28 @@ export async function start(ready, restore, prepare) {
       const [title, tip] = errorText(code, limits)
       $('#error .status-title').textContent = title
       $('#error .status-title + p').textContent = tip
+      $('[data-retry]').hidden = code !== 'sample'
       show('error', title + '. ' + tip)
     }
     if (files.length > 1) return fail('many')
     $('#stop').onclick = reset
+    $('.sample-credit').hidden = !sample
+    if (sample) {
+      const name = $('.unit').dataset.tool === 'midi' ? 'Ode to Joy (sample).mp3' : 'The Merrier (sample).mp3'
+      $('#busy .label').textContent = name
+      progress('Loading sample…', 'Downloading audio', null)
+      show('busy')
+      try {
+        const response = await fetch(options.sample, { signal })
+        if (!response.ok) return fail('sample')
+        const data = await response.blob()
+        if (signal.aborted) return
+        if (!data.size) return fail('sample')
+        file = new File([data], name, { type: 'audio/mpeg' })
+      } catch {
+        return fail('sample')
+      }
+    }
     $('#busy .label').textContent = file.name
     progress('Reading file…', 'Decoding audio', null)
     show('busy')
@@ -111,11 +129,12 @@ export async function start(ready, restore, prepare) {
       $('.file span').textContent = file.name
       $('.file .time').textContent = clock(audio.duration)
       $('#peaks').setAttribute('d', waveform(audio.channels))
-      await ready({ file, audio, signal, fail, preparation, toMono })
+      await ready({ file, sample, audio, signal, fail, preparation, toMono })
     } catch (error) {
-      fail(error.code)
+      fail(sample && error.code === 'decode_failed' ? 'sample' : error.code)
     }
   }
+  for (const button of document.querySelectorAll('[data-sample], [data-retry]')) button.onclick = () => read([], true)
   const choose = () => input.click()
   for (const button of document.querySelectorAll('[data-pick]')) button.onclick = choose
   $('#change').onclick = modal ? () => modal.showModal() : choose

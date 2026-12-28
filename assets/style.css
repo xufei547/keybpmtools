@@ -978,6 +978,42 @@ select {
   .combined .key, .combined .digits strong { font-size: clamp(2rem, 10.5vw, 3rem); }
 }
 
+/* Sample file and result credit */
+.picker-actions { display: flex; align-items: stretch; gap: var(--s2); }
+.unit:not([data-state=result]) .sample-credit { display: none; }
+.sample-credit { grid-column: 1 / -1; margin-top: var(--s2); }
+.sample-credit, .demo .hint { font-size: var(--caption); }
+.sample-credit, .demo .hint { line-height: 1.6; }
+/* Keep the 44px target without stretching the line. */
+.sample-credit a, .demo a { color: var(--active); text-decoration: underline; display: inline; min-height: 0; padding-block: 14px; }
+@media (max-width: 560px) {
+  .picker-actions { flex-direction: column; }
+  #empty .drop { gap: var(--s2); }
+  #empty .drop-art { height: 56px; }
+}
+
+/* All demo tracks share one playback position. */
+.demo { margin-top: var(--s10); }
+.demo > p:first-of-type { margin-top: var(--s3); }
+.demo-player { margin-block: var(--s5) var(--s3); padding: var(--s3) var(--pad); }
+.demo-track { display: flex; align-items: center; gap: var(--s4); padding-block: var(--s3); }
+.demo-track + .demo-track { border-top: 1px solid var(--rule); }
+.demo-track b { width: 7em; font-size: var(--small); }
+.demo-track .play { background: var(--screen-key); color: var(--screen-ink); }
+.demo-track .play:hover { background: var(--screen-line); }
+.demo-track .play[aria-pressed=true] { background: var(--signal); color: var(--screen); border-color: transparent; }
+.demo-track .play[aria-pressed=true] + b { color: var(--signal); }
+.demo-wave { flex: 1; min-width: 0; height: 42px; }
+.demo-player .row { min-height: 1.5em; }
+.demo-player .time { font-size: var(--body); color: var(--screen-ink); }
+@media (max-width: 560px) {
+  .demo-track { gap: var(--s2); }
+  .demo-track b { font-size: var(--caption); }
+  .demo-player { padding-inline: var(--s3); }
+  .demo-wave { height: 36px; }
+}
+#samples a { display: inline-flex; min-height: var(--hit); max-width: 100%; margin: 0; }
+
 /* Extra navigation and pricing exist only in the preview. */
 .bar > .nav { gap: var(--s4); }
 @media (max-width: 980px) {
