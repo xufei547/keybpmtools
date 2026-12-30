@@ -1,4 +1,4 @@
-import { $, start, show, progress, announce, analyze, download, options } from './common.js'
+import { $, start, show, progress, announce, analyze, download, options, track } from './common.js'
 import { clock, fileName, bpmText, rollTicks } from './values.js'
 import { selection, transport } from './player.js'
 import { toMono, resample } from '../audio/decode.js'
@@ -89,7 +89,7 @@ function preview(notes, bpm, name, signal) {
 }
 
 function ready({ file, sample, audio, signal, fail, preparation }) {
-  let range, task, playback
+  let range, task, playback, reported
   function cancel() {
     if (task) {
       task.abort()
@@ -149,6 +149,7 @@ function ready({ file, sample, audio, signal, fail, preparation }) {
       if (!notes.length) return fail('no_notes')
       playback = new AbortController()
       preview(notes, bpm, file.name, playback.signal)
+      if (!sample && !reported) { reported = true; track('file_result') }
     } catch {
       if (!current.aborted) fail(model ? 'failed' : 'model')
     }
@@ -156,6 +157,7 @@ function ready({ file, sample, audio, signal, fail, preparation }) {
   $('#convert').onclick = $('#apply').onclick = convert
   if (sample) return convert()
   confirm()
+  return 'later'
 }
 
 start(ready, undefined, prepare)

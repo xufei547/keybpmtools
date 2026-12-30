@@ -3,6 +3,13 @@ import { clock, limitsFor, errorText, percent, waveform } from './values.js'
 export const $ = selector => document.querySelector(selector)
 export const options = JSON.parse($('.unit').dataset.options)
 export const announce = message => { $('#announce').textContent = message }
+const tool = $('.unit').dataset.tool
+
+// Named steps for the visit statistics. Only fixed words are sent: the tool,
+// sample or own file, and a reason code. Never the file, its name or a measured value.
+export function track(name, props) {
+  try { if (typeof window.pvuv === 'function') window.pvuv('event', name, { tool, ...props }) } catch {}
+}
 
 export function show(id, message) {
   for (const el of document.querySelectorAll('.phase')) el.hidden = el.id !== id
@@ -75,6 +82,7 @@ export async function start(ready, restore, prepare) {
   }
   async function read(files, sample = false) {
     if ((!sample && !files.length) || !await available) return
+    if (sample) track('sample_try')
     modal?.close()
     job?.abort()
     job = new AbortController()
@@ -92,6 +100,8 @@ export async function start(ready, restore, prepare) {
     function fail(code) {
       if (signal.aborted) return
       job.abort()
+      track('file_fail', { source: sample ? 'sample' : 'own',
+        code: typeof code === 'string' && /^[a-z_]{1,20}$/.test(code) ? code : 'other' })
       const [title, tip] = errorText(code, limits)
       $('#error .status-title').textContent = title
       $('#error .status-title + p').textContent = tip
@@ -129,7 +139,8 @@ export async function start(ready, restore, prepare) {
       $('.file span').textContent = file.name
       $('.file .time').textContent = clock(audio.duration)
       $('#peaks').setAttribute('d', waveform(audio.channels))
-      await ready({ file, sample, audio, signal, fail, preparation, toMono })
+      const later = await ready({ file, sample, audio, signal, fail, preparation, toMono })
+      if (!sample && later !== 'later' && !signal.aborted) track('file_result')
     } catch (error) {
       fail(sample && error.code === 'decode_failed' ? 'sample' : error.code)
     }

@@ -25,8 +25,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert an MP3 to MIDI?","acceptedAnswer":{"@type":"Answer","text":"Choose the MP3, select up to 5 minutes and confirm. The converter finds the notes in your browser, shows them on a piano roll and lets you download a .mid file for free."}},{"@type":"Question","name":"How do I get fewer stray notes?","acceptedAnswer":{"@type":"Answer","text":"Try a single instrument playing one note at a time or a voice singing a clear melody. Even a chord on one instrument can produce extra notes. A busy full mix can produce overlapping bars and stray notes. If you only need the chord names, Chord Finder can estimate them from a full mix."}},{"@type":"Question","name":"Can I get a separate track for each instrument?","acceptedAnswer":{"@type":"Answer","text":"No, the download puts all the detected notes on one track. If several instruments play at once, their notes can end up together. To work on a single part, separate it first with Stem Splitter , a paid tool that uploads your file, then convert that stem here."}},{"@type":"Question","name":"Can I convert a whole song to MIDI?","acceptedAnswer":{"@type":"Answer","text":"You can convert up to 5 minutes at once, though a full mix can sound cluttered. The whole recording is selected by default when it fits. For a longer file, set the markers around the passage you want and check both times before you confirm the selection."}},{"@type":"Question","name":"Which tempo goes into the file?","acceptedAnswer":{"@type":"Answer","text":"The MIDI file uses the tempo estimated from the audio when one is available. If the tool can’t find a tempo, it sets the file to 120 BPM. You can check the pulse separately with Tap tempo in BPM Finder."}},{"@type":"Question","name":"Can I fix a wrong note?","acceptedAnswer":{"@type":"Answer","text":"You can correct the note in a MIDI editor after downloading the file. Compare the passage with your recording. You can move a note to a different pitch, shorten a bar that runs too long or remove an extra note between phrases."}},{"@type":"Question","name":"What does the MP3 to MIDI Converter load?","acceptedAnswer":{"@type":"Answer","text":"Your browser loads a processing script of about 465 kB and a note detection model of about 917 kB. These are the sizes of the files before transfer compression. Your audio stays on your device."}},{"@type":"Question","name":"Do I have to start with an MP3?","acceptedAnswer":{"@type":"Answer","text":"No. WAV to MIDI works the same way, and so do M4A, FLAC and OGG. Any audio your browser can read can be converted to MIDI. If a file won’t open, try another format."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"MP3 to MIDI Converter","item":"https://keybpmtools.com/mp3-to-midi/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to convert audio to MIDI","step":[{"@type":"HowToStep","name":"Pick a clear melody","text":"Start with one voice or instrument. Choose a short recording with distinct notes and pauses."},{"@type":"HowToStep","name":"Select a passage","text":"Check the start and end times. Drag the markers or use the arrow keys to adjust them. Confirm a section of up to 5 minutes and let the tool find the notes."},{"@type":"HowToStep","name":"Listen before saving","text":"Play the detected notes and follow the piano roll. Check for gaps or extra notes. When you’re ready, download the .mid file for free and open it in a MIDI editor."}]}</script>
-  <script type="module" src="/assets/ui/midi.js?v=4da13a492479"></script>
-  <script defer src="/assets/stats.js?v=278479bccff4" data-site="Ed8uEScp" data-api="https://in.pvuv.ai" data-version="962e62760b4a"></script>
+  <script type="module" src="/assets/ui/midi.js?v=14f2d8bb1249"></script>
+  <script defer src="/assets/stats.js?v=556560f2131e" data-site="Ed8uEScp" data-api="https://in.pvuv.ai" data-version="962e62760b4a"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -42,7 +42,7 @@
       <a href="/chord-finder/">Chord Finder</a>
       <a href="/pitch-changer/">Pitch Changer</a>
       <a href="/mp3-to-midi/" aria-current="page">MP3 to MIDI</a>
-    <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+    <a href="/vocal-remover/" data-pvuv-event="paid_click" data-pvuv-to="vocal" data-pvuv-from="menu">Vocal Remover</a><a href="/stem-splitter/" data-pvuv-event="paid_click" data-pvuv-to="stems" data-pvuv-from="menu">Stem Splitter</a></nav>
     <details class="menu">
       <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <nav class="nav" aria-label="Tools">
@@ -51,7 +51,7 @@
         <a href="/chord-finder/">Chord Finder</a>
         <a href="/pitch-changer/">Pitch Changer</a>
         <a href="/mp3-to-midi/" aria-current="page">MP3 to MIDI</a>
-      <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+      <a href="/vocal-remover/" data-pvuv-event="paid_click" data-pvuv-to="vocal" data-pvuv-from="menu">Vocal Remover</a><a href="/stem-splitter/" data-pvuv-event="paid_click" data-pvuv-to="stems" data-pvuv-from="menu">Stem Splitter</a></nav>
     </details>
   </div>
 </header>
@@ -248,7 +248,7 @@
         </details>
         <details>
           <summary>Can I get a separate track for each instrument?</summary>
-          <p>No, the download puts all the detected notes on one track. If several instruments play at once, their notes can end up together. To work on a single part, separate it first with <a href="/stem-splitter/">Stem Splitter</a>, a paid tool that uploads your file, then convert that stem here.</p>
+          <p>No, the download puts all the detected notes on one track. If several instruments play at once, their notes can end up together. To work on a single part, separate it first with <a href="/stem-splitter/" data-pvuv-event="paid_click" data-pvuv-to="stems" data-pvuv-from="page">Stem Splitter</a>, a paid tool that uploads your file, then convert that stem here.</p>
         </details>
         <details>
           <summary>Can I convert a whole song to MIDI?</summary>
@@ -273,7 +273,7 @@
       </section>
     </div>
   </article>
-  <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/key-finder/"><span>Key Finder <span class="purpose">Estimate a song’s key and compare two possible matches.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/chord-finder/"><span>Chord Finder <span class="purpose">See the chords in a recording as it plays.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change the pitch and speed of a song independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/vocal-remover/"><span>Vocal Remover <span class="purpose">Remove vocals from a song and download the instrumental, the vocals, or both.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/stem-splitter/"><span>Stem Splitter <span class="purpose">Pull out a bass line, follow the drums or make room for your own part.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
+  <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/key-finder/"><span>Key Finder <span class="purpose">Estimate a song’s key and compare two possible matches.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/chord-finder/"><span>Chord Finder <span class="purpose">See the chords in a recording as it plays.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change the pitch and speed of a song independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/vocal-remover/" data-pvuv-event="paid_click" data-pvuv-to="vocal" data-pvuv-from="page"><span>Vocal Remover <span class="purpose">Remove vocals from a song and download the instrumental, the vocals, or both.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/stem-splitter/" data-pvuv-event="paid_click" data-pvuv-to="stems" data-pvuv-from="page"><span>Stem Splitter <span class="purpose">Pull out a bass line, follow the drums or make room for your own part.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
   <p class="updated">Last updated: <time datetime="2026-12-30">December 30, 2026</time></p>
 </main>
 <footer class="wrap foot">
@@ -284,7 +284,7 @@
   <aside aria-label="Site information">
     <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
     <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
-  <a href="/pricing/">Pricing</a><a href="/terms/">Terms</a></aside>
+  <a href="/pricing/" data-pvuv-event="paid_click" data-pvuv-to="pricing" data-pvuv-from="footer">Pricing</a><a href="/terms/">Terms</a></aside>
 </footer>
 
 </body>
