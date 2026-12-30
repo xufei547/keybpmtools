@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; connect-src 'self' https://in.pvuv.ai; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chord Finder: Get Chords From an Audio File | Key BPM Tools</title>
+  <meta name="description" content="Find the chords in a song from an audio file. Follow them as it plays, see every chord used and try a capo. Free, no sign-up, nothing is uploaded.">
+  <link rel="canonical" href="https://keybpmtools.com/chord-finder/">
+  <meta property="og:title" content="Chord Finder: Get Chords From an Audio File | Key BPM Tools">
+  <meta property="og:description" content="Find the chords in a song from an audio file. Follow them as it plays, see every chord used and try a capo. Free, no sign-up, nothing is uploaded.">
+  <meta property="og:url" content="https://keybpmtools.com/chord-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Key BPM Tools">
+  <meta property="og:image" content="https://keybpmtools.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Key BPM Tools showing 96 BPM and A minor (8A)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=819bee7877a4">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chord Finder","description":"Chord Finder on Key BPM Tools listens to an audio file and estimates the chords as the music moves. Choose a recording, press play and follow the current chord on a timeline. It names only major and minor chords, so a seventh shows as the nearest one. It is free and your file never leaves your device.","url":"https://keybpmtools.com/chord-finder/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-31","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the chords to a song?","acceptedAnswer":{"@type":"Answer","text":"Choose a recording and press play when the timeline appears. Try strumming once at each change before you add the rhythm."}},{"@type":"Question","name":"Can it find chords from an MP3?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can also try WAV, M4A, FLAC and OGG files if your browser can decode them."}},{"@type":"Question","name":"Can I paste a YouTube link?","acceptedAnswer":{"@type":"Answer","text":"No. The player reads audio files from your device and can’t open a video link."}},{"@type":"Question","name":"Which chords can it name?","acceptedAnswer":{"@type":"Answer","text":"Major and minor chords on all twelve roots. Seventh, suspended (sus), diminished (dim) and added-note chords show as the closest major or minor. Treat the name as a starting point and add the extra note by ear."}},{"@type":"Question","name":"Why is a chord wrong?","acceptedAnswer":{"@type":"Answer","text":"A loud melody note can sound like part of the accompaniment. Compare the same passage in another verse, especially if the singer leaves a gap there."}},{"@type":"Question","name":"Can I get chords for guitar with a capo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a fret from 1 to 7 to see the shapes to play. The recording and its estimated key stay the same."}},{"@type":"Question","name":"Is my song uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The analysis, the playback and the saved chord list all stay on your device."}},{"@type":"Question","name":"Can I save the chords?","acceptedAnswer":{"@type":"Answer","text":"Yes. Save chord list downloads a .txt file with the time of each change and the chord names currently shown, including any capo you chose. It doesn’t include lyrics."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Key BPM Tools","item":"https://keybpmtools.com/"},{"@type":"ListItem","position":2,"name":"Chord Finder","item":"https://keybpmtools.com/chord-finder/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to find chords from audio","step":[{"@type":"HowToStep","name":"Choose a recording","text":"Drop a file into the player or choose one from your device. If you have a few takes, start with the one where the rhythm guitar or piano is clearest."},{"@type":"HowToStep","name":"Follow the chords","text":"Press play. Read the large chord name and glance at Next to get your fingers ready. Watch the highlight move along the timeline as you listen."},{"@type":"HowToStep","name":"Check and adjust","text":"Play along with the recording. Where a chord sounds too plain, the song may use a seventh or sus chord, which shows here as its nearest major or minor. If a stretch is awkward on guitar, try a capo and check the new shapes."}]}</script>
+  <script type="module" src="/assets/ui/chords.js?v=e3e969bc7056"></script>
+  <script defer src="/assets/stats.js?v=278479bccff4" data-site="Ed8uEScp" data-api="https://in.pvuv.ai" data-version="962e62760b4a"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+      Key BPM Tools
+    </a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/bpm-finder/">BPM Finder</a>
+      <a href="/key-finder/">Key Finder</a>
+      <a href="/chord-finder/" aria-current="page">Chord Finder</a>
+      <a href="/pitch-changer/">Pitch Changer</a>
+      <a href="/mp3-to-midi/">MP3 to MIDI</a>
+    <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+    <details class="menu">
+      <summary>Tools <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav class="nav" aria-label="Tools">
+        <a href="/bpm-finder/">BPM Finder</a>
+        <a href="/key-finder/">Key Finder</a>
+        <a href="/chord-finder/" aria-current="page">Chord Finder</a>
+        <a href="/pitch-changer/">Pitch Changer</a>
+        <a href="/mp3-to-midi/">MP3 to MIDI</a>
+      <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="heading"><div><h1>Chord Finder</h1>
+      <p>See the chords in a recording as it plays.</p>
+
+</div>
+    <div class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your audio stays on your device.</div></div>
+  <div class="unit" data-tool="chords" data-options="{&quot;limits&quot;: {&quot;desktop&quot;: {&quot;mb&quot;: 200, &quot;minutes&quot;: 15}, &quot;mobile&quot;: {&quot;mb&quot;: 80, &quot;minutes&quot;: 10}, &quot;transcribe_seconds&quot;: 300}, &quot;fallback&quot;: 120, &quot;sample&quot;: &quot;/samples/merrier-clip.mp3?v=5f189d1fc14e&quot;}">
+    <input hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" aria-label="Choose audio">
+    <span class="sr" aria-live="polite" id="announce"></span>
+    <section class="editor" aria-label="Chord Finder">
+      <div class="phase" id="empty"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="pulse">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#pulse" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          
+          <div class="picker-actions">
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button><button class="button quiet" type="button" data-sample>Try a sample</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</div>
+      <div class="phase" id="busy" hidden><div class="drop screen" role="status">
+          <span class="label"></span>
+          <p class="status-title">Reading file…</p>
+          <div class="job">
+            <div class="row"><span class="hint"></span><span class="percent"></span></div>
+            <svg class="progress" viewBox="0 0 100 8" preserveAspectRatio="none" role="progressbar" aria-label="Audio analysis" aria-valuenow="0">
+              <rect width="0" height="8" fill="currentColor"/>
+            </svg>
+          <p class="hint" id="wait"></p></div>
+          <div class="row">
+            <button class="button quiet" id="stop">Cancel</button>
+            <button class="button solid" data-pick>Change file</button>
+          </div>
+        </div>
+</div>
+      <div class="phase" id="error" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></svg>
+          <div class="status" role="alert"><p class="status-title"></p><p></p></div>
+          <div class="picker-actions"><button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose another file</button>
+            <button class="button" type="button" data-retry hidden>Try again</button></div>
+        </div>
+</div>
+      <div class="phase" id="result" hidden><div class="source row">
+          <div class="file">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13v2m4-4v6m4-4v2"/></svg>
+            <span></span><small class="time"></small>
+          </div>
+          <button class="button" id="change">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg>Change file
+          </button>
+        </div>
+<div class="screen chord-display">
+          <div><h2 class="label">Current chord</h2><strong id="current-chord"></strong></div>
+          <div><span class="label">Next</span><strong id="next-chord"></strong></div>
+        </div>
+        <div class="transport">
+          <button class="icon-button solid round play" type="button" aria-pressed="false" aria-label="Play audio">
+            <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>
+            <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></svg>
+          </button>
+          <span class="time" id="elapsed">00:00</span>
+          <div class="timeline">
+            <svg viewBox="0 0 840 80" preserveAspectRatio="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path id="peaks" d=""/>
+              <clipPath id="played"><rect width="0" height="80"/></clipPath>
+              <use href="#peaks" stroke="var(--active)" clip-path="url(#played)"/>
+            </svg>
+            <input class="seek" type="range" min="0" step="0.01" max="1" value="0" aria-label="Playback position in seconds">
+          </div>
+          <span class="time">00:00</span>
+        </div>
+
+        <div id="chord-line" role="group" aria-label="Chord timeline"></div>
+        <section class="song-chords">
+          <h2 class="label">Chords in this song</h2>
+          <div id="chord-list"></div>
+        </section>
+        <p id="chord-info" class="hint"><span>Estimated key: <a href="/key-finder/"></a></span><span> · </span><span></span></p>
+        <div class="chord-actions">
+          <label for="capo">Capo</label>
+          <span class="range-picker"><select id="capo">
+            <option>0</option><option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6</option><option>7</option>
+          </select></span>
+          <span id="shapes" class="hint" hidden></span>
+          <button class="button solid" id="save-chords">Save chord list</button>
+        </div>
+<p class="hint backing">Want to play along without the singer? <a href="/vocal-remover/">Vocal Remover</a> can make a backing track from your song. It is a paid tool that uploads your file.</p></div>
+      <div class="phase" id="unsupported" hidden><div class="drop screen">
+          <svg class="icon alert" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="17" rx="2.5"/><path d="M2 8h20M6 5.5h.2M9 5.5h.2M12 11v3m0 3v.1"/></svg>
+          <div class="status">
+            <p class="status-title">Browser update needed</p>
+            <p>To analyze audio on this device, update your browser or open this page in a newer one.</p>
+          </div>
+          <button class="button large" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+        </div>
+</div>
+    </section>
+    <dialog class="screen" id="replace" aria-label="Change file"><div class="drop screen">
+          <svg class="drop-art" viewBox="0 0 310 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+            <g id="again">
+              <path d="M8 37v2m8-6v10m8-14v18m8-12v6m8-13v20m8-30v40m8-25v10m8-20v30m8-10v-10m8-12v34m8-40v46m8-30v14m8-21v28m8-17v6" stroke="var(--wave)"/>
+              <path d="M120 24v28m8-43v58m8-49v40m8-27v14"/>
+            </g>
+            <use href="#again" transform="translate(310 0) scale(-1 1)"/>
+            <path d="M155 4v68"/>
+          </svg>
+          
+          <div class="row"><button class="button quiet" id="close">Cancel</button>
+            <button class="button solid large" type="button" data-pick><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 15V3m-5 5 5-5 5 5"/></svg>Choose file</button>
+          </div>
+          <p class="hint">or drop an audio file here</p>
+          <p class="hint"><span class="formats">MP3, WAV, M4A, FLAC, OGG</span> <span class="dash">— </span>support varies by browser<br>Up to <span class="limits"><span class="wide">200 MB · 15 min</span><span class="touch">80 MB · 10 min</span></span></p>
+        </div>
+</dialog>
+    <p class="sample-credit hint" hidden>Sample: a clip of “The Merrier” by Josh Woodward, CC BY 4.0. <a href="/licenses/#samples">Credits</a></p>
+  </div>
+  <article class="guide">
+    <div class="brief"><p class="answer" data-answer>Chord Finder on Key BPM Tools listens to an audio file and estimates the chords as the music moves. Choose a recording, press play and follow the current chord on a timeline. It names only major and minor chords, so a seventh shows as the nearest one. It is free and your file never leaves your device.</p>
+    <dl class="tool-facts" data-facts><div><dt>Price</dt> <dd>Free</dd></div>
+<div><dt>Sign-up</dt> <dd>None</dd></div>
+<div><dt>Where it runs</dt> <dd>In your browser</dd></div>
+<div><dt>Max file size</dt> <dd><span>200 MB on desktop</span> <span>80 MB on mobile</span></dd></div>
+<div><dt>Max length</dt> <dd><span>15 minutes on desktop</span> <span>10 minutes on mobile</span></dd></div>
+<div><dt>Formats</dt> <dd>MP3, WAV, M4A, FLAC, OGG <span>Support varies by browser.</span></dd></div>
+<div><dt>Export</dt> <dd>Chord list (.txt)</dd></div>
+</dl></div>
+    <h2>How to find chords from audio</h2>
+    <ol class="steps">
+      <li><h3>Choose a recording</h3><p>Drop a file into the player or choose one from your device. If you have a few takes, start with the one where the rhythm guitar or piano is clearest.</p></li>
+      <li><h3>Follow the chords</h3><p>Press play. Read the large chord name and glance at Next to get your fingers ready. Watch the highlight move along the timeline as you listen.</p></li>
+      <li><h3>Check and adjust</h3><p>Play along with the recording. Where a chord sounds too plain, the song may use a seventh or sus chord, which shows here as its nearest major or minor. If a stretch is awkward on guitar, try a capo and check the new shapes.</p></li>
+    </ol>
+    <figure class="result-shot"><picture><source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="/shots/chords-narrow-dark.webp?v=903d2ae3e10c" type="image/webp" width="324" height="219"><source media="(max-width: 560px)" srcset="/shots/chords-narrow.webp?v=61317a0c10f8" type="image/webp" width="324" height="219"><source media="(prefers-color-scheme: dark)" srcset="/shots/chords-wide-dark.webp?v=e5ab13bf5fa5" type="image/webp" width="596" height="250"><img src="/shots/chords-wide.webp?v=77f97cdb090b" alt="Chord Finder showing A as the current chord, with D next on the timeline" width="596" height="250" loading="lazy" decoding="async"></picture><figcaption>Follow the highlighted chord in “The Merrier” and look ahead to the next change. <a href="/licenses/#samples">Sample credits</a></figcaption></figure>
+    <div class="answers chord-guide">
+      <section>
+        <h2>Reading the chord timeline</h2>
+        <p>Each block is one chord, and a wider block lasts longer. Very short blocks are widened just enough to show their names. Changes follow the audio, so one can land slightly before or after the beat. A dash usually marks silence, such as the gap before the music starts.</p>
+        <p>Missed a change? Select the block just before it and listen for the first note of the new chord. The list under the timeline starts with the chord that fills the most time. Choose any name to jump to its first appearance.</p>
+        <h3>When a chord looks wrong</h3>
+        <p>A bass note alone doesn’t settle the chord. An A could belong to A major or A minor. Listen for the third, the note that tells them apart. In an inversion, another chord tone sits at the bottom, so even the root can be hard to pick out. A drum break or spoken intro can still show a chord. Skip those.</p>
+        <p>Distorted guitars can bury the inner notes. A power chord has only a root and a fifth, so it shows here as major. Trust the root and let the song tell you whether major or minor fits. An older recording might also be tuned away from A at 440 Hz. If every shape sounds slightly off, check your tuning against a long, steady note in the recording.</p>
+        <h3>Major and minor only</h3>
+        <p>This page names major and minor chords and nothing else. A seventh, suspended, diminished or added-note chord shows as the closest major or minor. G7 normally reads as G, for example.</p>
+        <p>To hear whether a seventh belongs, play the plain chord along with the recording. Then add the note a whole step below the root, which is F for a G chord. If the recording has that same pull toward the next chord, keep it. A softer, hazier sound points to a major seventh, a half step below the root. If your chord sounds too settled, try a sus4: raise the third by one fret and let it fall back.</p>
+      </section>
+      <section>
+        <table class="reference capo-chart">
+          <caption>Capo chart: the shapes to play</caption>
+          <thead><tr><th scope="col">Sound</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">C</th><td>B</td><td>B♭</td><td>A</td><td>A♭</td><td>G</td></tr>
+            <tr><th scope="row">D</th><td>D♭</td><td>C</td><td>B</td><td>B♭</td><td>A</td></tr>
+            <tr><th scope="row">E</th><td>E♭</td><td>D</td><td>D♭</td><td>C</td><td>B</td></tr>
+            <tr><th scope="row">F</th><td>E</td><td>E♭</td><td>D</td><td>D♭</td><td>C</td></tr>
+            <tr><th scope="row">G</th><td>F♯</td><td>F</td><td>E</td><td>E♭</td><td>D</td></tr>
+            <tr><th scope="row">A</th><td>A♭</td><td>G</td><td>F♯</td><td>F</td><td>E</td></tr>
+            <tr><th scope="row">B♭</th><td>A</td><td>A♭</td><td>G</td><td>F♯</td><td>F</td></tr>
+          </tbody>
+        </table>
+        <p>Find the chord you want to hear on the left. Read across to the fret where you put the capo. For example, a G shape with the capo on fret three sounds like B♭.</p>
+        <section class="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>How do I find the chords to a song?</summary>
+            <p>Choose a recording and press play when the timeline appears. Try strumming once at each change before you add the rhythm.</p>
+          </details>
+          <details>
+            <summary>Can it find chords from an MP3?</summary>
+            <p>Yes. You can also try WAV, M4A, FLAC and OGG files if your browser can decode them.</p>
+          </details>
+          <details>
+            <summary>Can I paste a YouTube link?</summary>
+            <p>No. The player reads audio files from your device and can’t open a video link.</p>
+          </details>
+          <details>
+            <summary>Which chords can it name?</summary>
+            <p>Major and minor chords on all twelve roots. Seventh, suspended (sus), diminished (dim) and added-note chords show as the closest major or minor. Treat the name as a starting point and add the extra note by ear.</p>
+          </details>
+          <details>
+            <summary>Why is a chord wrong?</summary>
+            <p>A loud melody note can sound like part of the accompaniment. Compare the same passage in another verse, especially if the singer leaves a gap there.</p>
+          </details>
+          <details>
+            <summary>Can I get chords for guitar with a capo?</summary>
+            <p>Yes. Choose a fret from 1 to 7 to see the shapes to play. The recording and its estimated key stay the same.</p>
+          </details>
+          <details>
+            <summary>Is my song uploaded?</summary>
+            <p>No. The analysis, the playback and the saved chord list all stay on your device.</p>
+          </details>
+          <details>
+            <summary>Can I save the chords?</summary>
+            <p>Yes. Save chord list downloads a .txt file with the time of each change and the chord names currently shown, including any capo you chose. It doesn’t include lyrics.</p>
+          </details>
+        </section>
+      </section>
+    </div>
+  </article>
+  <section class="related"><h2>Other tools</h2><nav aria-label="Other tools"><a href="/bpm-finder/"><span>BPM Finder <span class="purpose">Find the tempo of a recording or tap along to the beat.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/key-finder/"><span>Key Finder <span class="purpose">Estimate a song’s key and compare two possible matches.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/pitch-changer/"><span>Pitch Changer <span class="purpose">Change the pitch and speed of a song independently.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/mp3-to-midi/"><span>MP3 to MIDI Converter <span class="purpose">Turn a clear melody into notes you can hear and edit.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/vocal-remover/"><span>Vocal Remover <span class="purpose">Remove vocals from a song and download the instrumental, the vocals, or both.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/stem-splitter/"><span>Stem Splitter <span class="purpose">Pull out a bass line, follow the drums or make room for your own part.</span></span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></section>
+  <p class="updated">Last updated: <time datetime="2026-12-31">December 31, 2026</time></p>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 15v6m7-12v18m7-23v28m7-20v12m7-9v6"/></svg>
+    Key BPM Tools
+  </a>
+  <aside aria-label="Site information">
+    <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a>
+    <a href="mailto:support@keybpmtools.com">support@keybpmtools.com</a>
+  <a href="/pricing/">Pricing</a><a href="/terms/">Terms</a></aside>
+</footer>
+
+</body>
+</html>

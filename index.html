@@ -21,10 +21,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=2e7dc4f653c7">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Song Key and BPM Finder","description":"Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.","url":"https://keybpmtools.com/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-29","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="/assets/style.css?v=819bee7877a4">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Song Key and BPM Finder","description":"Song Key and BPM Finder on Key BPM Tools reads one audio file and estimates its musical key and its tempo in beats per minute. You also get the Camelot code, the relative key and a second possible key. It’s free, needs no account, and the file never leaves your device.","url":"https://keybpmtools.com/","browserRequirements":"Web Audio, module workers, WebAssembly","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"dateModified":"2026-12-30","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I find the key and BPM of a song at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes, one file gives you both. If the tool can’t estimate one of them, you still get the other, and the missing one shows a dash."}},{"@type":"Question","name":"Can I paste a YouTube or Spotify link?","acceptedAnswer":{"@type":"Answer","text":"No, the tool reads audio files you already have. If a song is playing somewhere else, you can still tap along in BPM Finder to get its tempo."}},{"@type":"Question","name":"Which files can I use?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, FLAC and OGG, as long as your browser can play them. The limit is 200 MB and 15 minutes on a computer, or 80 MB and 10 minutes on a phone."}},{"@type":"Question","name":"Is my song uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, your browser does the work and the file stays on your device. There’s no account to create."}},{"@type":"Question","name":"Why does another site show a different key or BPM?","acceptedAnswer":{"@type":"Answer","text":"Both are estimates, and each tool makes them in its own way. The usual differences are a tempo that’s half or double, or a relative key such as C major in place of A minor. Play the song and check which one fits."}},{"@type":"Question","name":"Why is the key or the BPM missing?","acceptedAnswer":{"@type":"Answer","text":"That’s rare. It takes a clip that’s close to silent, or one with no clear hits to count. More often you get a number that means little: a drum loop still gets a key, and a held chord with no beat can still get a tempo. If the song has no melody or no beat, ignore that half of the result."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Key BPM Tools","url":"https://keybpmtools.com/","dateModified":"2026-12-29"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Key BPM Tools","url":"https://keybpmtools.com/","dateModified":"2026-12-30"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Key BPM Tools","url":"https://keybpmtools.com/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to find a song’s key and BPM","step":[{"@type":"HowToStep","name":"Choose one file","text":"Pick a song or drop it onto the page. If the song changes key or tempo partway through, use a clip of the part you care about."},{"@type":"HowToStep","name":"Read both results","text":"The key and its Camelot code appear together with the tempo. If the tempo reads twice as fast as you’d count it, or half as fast, switch to Half or Double."},{"@type":"HowToStep","name":"Check it by ear","text":"Press play. Hum the note where a phrase comes to rest and count along with the drums. If either one feels wrong, check the second candidate or tap the beat yourself."}]}</script>
   <script type="module" src="/assets/ui/home.js?v=3fe95a7e4ecd"></script>
@@ -41,6 +41,7 @@
     <nav class="nav" aria-label="Tools">
       <a href="/bpm-finder/">BPM Finder</a>
       <a href="/key-finder/">Key Finder</a>
+      <a href="/chord-finder/">Chord Finder</a>
       <a href="/pitch-changer/">Pitch Changer</a>
       <a href="/mp3-to-midi/">MP3 to MIDI</a>
     <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
@@ -49,6 +50,7 @@
       <nav class="nav" aria-label="Tools">
         <a href="/bpm-finder/">BPM Finder</a>
         <a href="/key-finder/">Key Finder</a>
+        <a href="/chord-finder/">Chord Finder</a>
         <a href="/pitch-changer/">Pitch Changer</a>
         <a href="/mp3-to-midi/">MP3 to MIDI</a>
       <a href="/vocal-remover/">Vocal Remover</a><a href="/stem-splitter/">Stem Splitter</a></nav>
@@ -285,7 +287,7 @@
     </div>
     <section class="more">
     <h2>More music practice tools</h2>
-    <p class="site-intro">Key BPM Tools is a set of music practice tools for working with your own recordings. BPM Finder, Key Finder, Pitch Changer and MP3 to MIDI Converter are free and run on your device. Vocal Remover and Stem Splitter are paid, need an account and upload your audio.</p>
+    <p class="site-intro">Key BPM Tools is a set of music practice tools for working with your own recordings. BPM Finder, Key Finder, Chord Finder, Pitch Changer and MP3 to MIDI Converter are free and run on your device. Vocal Remover and Stem Splitter are paid, need an account and upload your audio.</p>
     <nav class="directory" aria-label="Choose a tool">
     <a class="card" href="/bpm-finder/">
       <div>
@@ -337,6 +339,25 @@
           <use href="#white" x="138"/><use href="#white" x="161"/>
           <use href="#sharp" x="22"/><use href="#sharp" x="45"/><use href="#sharp" x="91"/><use href="#sharp" x="114"/><use href="#sharp" x="137"/>
         </g>
+      </svg>
+    </a>
+    <a class="card" href="/chord-finder/">
+      <div>
+        <h3>Chord Finder</h3>
+        <p>Follow the chords in a recording as it plays.</p>
+        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </div>
+      <svg class="art" viewBox="0 0 200 144" aria-hidden="true">
+        <rect x="5" y="18" width="190" height="108" rx="10" fill="var(--screen)" stroke="var(--edge)"/>
+        <path stroke="var(--wave)" stroke-width="4" stroke-linecap="round" d="M20 48v8m8-20v32m8-26v20m8-24v28m8-21v14m8-16v18m8-25v32m8-25v18m8-13v8m8-16v24m8-28v32m8-24v16m8-21v26m8-20v14m8-13v12m8-23v34m8-29v24m8-20v16m8-12v8m8-16v24m8-18v12"/>
+        <rect x="16" y="79" width="42" height="34" rx="5" fill="var(--screen-line)"/>
+        <rect x="64" y="79" width="70" height="34" rx="5" fill="var(--signal)"/>
+        <rect x="140" y="79" width="44" height="34" rx="5" fill="var(--screen-line)"/>
+        <g fill="none" stroke="var(--screen-ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M43 89a9 9 0 1 0 0 14M157 105V87h11m-11 9h9"/>
+          <path stroke="var(--screen)" d="M79 105l7-18 7 18m-11-6h8m9 6V93m0 5a5 5 0 0 1 10 0v7m0-7a5 5 0 0 1 10 0v7"/>
+        </g>
+        <path fill="var(--signal)" d="M92 24h14l-6 8v48h-2V32z"/>
       </svg>
     </a>
     <a class="card" href="/pitch-changer/">
@@ -414,9 +435,9 @@
     </a>
   </nav>
   </section>
-    
-    <p class="updated">Last updated: <time datetime="2026-12-29">December 29, 2026</time></p>
   </article>
+  
+  <p class="updated">Last updated: <time datetime="2026-12-30">December 30, 2026</time></p>
 </main>
 <footer class="wrap foot">
   <a class="brand" href="/">

@@ -39,6 +39,7 @@ export function errorText(code, limits) {
     no_tempo: ['We couldn’t find a beat', 'Try a steadier pulse or tap along to count the beat yourself.'],
     no_result: ['We couldn’t find a key or a beat', 'Try a recording with a clear melody and a steady pulse.'],
     no_key: ['We couldn’t estimate a key', 'Try a recording with a clear melody.'],
+    no_chords: ['No chords found', 'Try a recording with a guitar, piano or full band.'],
     no_notes: ['We couldn’t find any notes', 'Try a single voice or instrument with distinct notes.'],
     model: ['Couldn’t load the note detector', 'Check your connection and try again.'],
     many: ['Choose one file', 'Drop a single recording into the player.'],

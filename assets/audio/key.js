@@ -18,7 +18,7 @@ function normalize(values) {
 // In-place radix-2 FFT of one Hann window.
 const N = 8192
 const cos = Float64Array.from({ length: N }, (_, i) => Math.cos(2 * Math.PI * i / N))
-function spectrum(re, im) {
+export function spectrum(re, im) {
   im.fill(0)
   for (let i = 1, j = 0; i < N; i++) {
     let mask = N >> 1

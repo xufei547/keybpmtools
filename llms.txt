@@ -7,6 +7,7 @@
 - [Song Key and BPM Finder](https://keybpmtools.com/): Choose a song to see its key, Camelot code and tempo together. Free. No sign-up required. Runs in your browser.
 - [BPM Finder](https://keybpmtools.com/bpm-finder/): Find the tempo of a recording or tap along to the beat. Free. No sign-up required. Runs in your browser.
 - [Key Finder](https://keybpmtools.com/key-finder/): Estimate a song’s key and compare two possible matches. Free. No sign-up required. Runs in your browser.
+- [Chord Finder](https://keybpmtools.com/chord-finder/): See the chords in a recording as it plays. Free. No sign-up required. Runs in your browser.
 - [Pitch Changer](https://keybpmtools.com/pitch-changer/): Change the pitch and speed of a song independently. Free. No sign-up required. Runs in your browser.
 - [MP3 to MIDI Converter](https://keybpmtools.com/mp3-to-midi/): Turn a clear melody into notes you can hear and edit. Free. No sign-up required. Runs in your browser.
 - [Vocal Remover](https://keybpmtools.com/vocal-remover/): Remove vocals from a song and download the instrumental, the vocals, or both. Paid. Sign-in required. Processed by fal.ai.

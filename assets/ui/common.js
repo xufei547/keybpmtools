@@ -30,10 +30,10 @@ export function progress(title, label, ratio, hint = '') {
   }
 }
 
-export function analyze(mono, sampleRate, signal, report) {
+export function analyze(mono, sampleRate, signal, report, url = new URL('../audio/analyze.worker.js', import.meta.url)) {
   return new Promise((resolve, reject) => {
     signal.throwIfAborted()
-    const worker = new Worker(new URL('../audio/analyze.worker.js', import.meta.url), { type: 'module' })
+    const worker = new Worker(url, { type: 'module' })
     const abort = () => finish(reject, signal.reason)
     function finish(fn, value) {
       signal.removeEventListener('abort', abort)
